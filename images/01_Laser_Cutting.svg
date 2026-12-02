@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#15263b"/><stop offset="1" stop-color="#31485d"/>
+  </linearGradient>
+  <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#d7e0e7"/><stop offset="1" stop-color="#718596"/>
+  </linearGradient>
+  <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffb45c"/><stop offset="1" stop-color="#e9852b"/>
+  </linearGradient>
+  <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+    <path d="M60 0H0V60" fill="none" stroke="#a9bac8" stroke-opacity=".10" stroke-width="2"/>
+  </pattern>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#06111e" flood-opacity=".35"/>
+  </filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<rect width="1600" height="900" fill="url(#grid)"/>
+<circle cx="1370" cy="150" r="250" fill="#e9852b" opacity=".08"/>
+<path d="M0 735 Q420 650 800 735 T1600 700V900H0Z" fill="#091827" opacity=".45"/>
+
+<g filter="url(#shadow)">
+ <path d="M260 600H1310L1420 675H370Z" fill="#526879"/>
+ <path d="M370 675H1420V720H370Z" fill="#263b4d"/>
+ <path d="M450 590L1240 590L1360 650L570 650Z" fill="url(#steel)" stroke="#dbe4ea" stroke-width="5"/>
+ <path d="M520 600L1180 600L1270 640L610 640Z" fill="#899aa8"/>
+ <rect x="720" y="205" width="190" height="300" rx="18" fill="#23384b" stroke="#93a6b5" stroke-width="10"/>
+ <rect x="770" y="165" width="90" height="75" rx="12" fill="url(#orange)"/>
+ <path d="M815 505L815 588" stroke="#f7a64d" stroke-width="13"/>
+ <path d="M815 588L770 642L815 628L860 642Z" fill="#ffb04e"/>
+ <g stroke="#ffb04e" stroke-width="8" stroke-linecap="round">
+  <path d="M815 635l-90 40M815 635l-55 70M815 635l0 80M815 635l65 65M815 635l105 35"/>
+ </g>
+ <path d="M300 270H1300" stroke="#7f95a7" stroke-width="18"/>
+ <path d="M380 270V580M1220 270V580" stroke="#526a7d" stroke-width="24"/>
+ <rect x="1120" y="235" width="145" height="70" rx="10" fill="#344b60" stroke="#91a5b5" stroke-width="8"/>
+</g>
+<text x="105" y="120" fill="#ffb45c" font-family="Arial" font-size="22" letter-spacing="5">PRECISION METAL PROCESSING</text>
+
+<g transform="translate(92 770)">
+  <rect width="8" height="58" rx="4" fill="url(#orange)"/>
+  <text x="32" y="25" fill="#f4f7fa" font-family="Arial,sans-serif" font-size="38" font-weight="700">Laser Cutting</text>
+  <text x="32" y="61" fill="#c0ced9" font-family="Arial,sans-serif" font-size="21" letter-spacing="2">OMKAR ENGINEERING AND FABRICATION  •  ILLUSTRATIVE VISUAL</text>
+</g>
+</svg>

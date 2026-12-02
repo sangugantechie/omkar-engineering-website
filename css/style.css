@@ -72,6 +72,19 @@ img { display: block; max-width: 100%; }
 .contact-inner p:not(.eyebrow) { color: #c4d0dd; font-size: 13px; margin-top: 12px; }
 .button-light { background: white; color: var(--navy); white-space: nowrap; }
 .button-light:hover { background: var(--orange); }
+/* Enquiry form button hover effect */
+.enquiry-form .button {
+    background: var(--navy);
+    color: #fff;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.enquiry-form .button:hover {
+    background: var(--orange);
+    color: var(--navy);
+    transform: translateY(-2px);
+}
 .site-footer { background: #071629; color: #aebdcd; padding: 27px 0; }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .footer-brand { color: white; }

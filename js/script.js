@@ -25,21 +25,22 @@ const phoneInput = document.querySelector('#customer-phone');
 
 
 if (enquiryForm && phoneInput) {
+    const formStatus = document.querySelector('#form-status');
+
     enquiryForm.addEventListener('submit', async (event) => {
         event.preventDefault();
 
         const phonePlugin = window.omkarPhonePlugin;
 
         if (!phonePlugin) {
-            alert('Phone number validation is unavailable. Please refresh the page.');
+            formStatus.textContent =
+                'Phone validation is unavailable. Please refresh the page.';
             return;
         }
 
         try {
-            // Wait until the phone utilities are loaded
             await phonePlugin.promise;
 
-            // Validate according to the selected country
             if (!phonePlugin.isValidNumber()) {
                 phoneInput.setCustomValidity(
                     'Please enter a valid phone number for the selected country.'
@@ -49,23 +50,53 @@ if (enquiryForm && phoneInput) {
             }
 
             phoneInput.setCustomValidity('');
-
-            // Include the complete international number
             phoneInput.value = phonePlugin.getNumber();
 
-            // Submit the form to Web3Forms
-            enquiryForm.submit();
+            formStatus.textContent = 'Submitting your enquiry...';
+
+            const response = await fetch(enquiryForm.action, {
+                method: 'POST',
+                body: new FormData(enquiryForm)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error('Form submission failed.');
+            }
+
+            enquiryForm.reset();
+            phonePlugin.setNumber('');
+
+            formStatus.textContent =
+                'Thank you! Your enquiry has been submitted successfully.';
 
         } catch (error) {
-            console.error('Phone validation error:', error);
-            alert('Unable to validate the phone number. Please try again.');
+            console.error('Enquiry submission error:', error);
+
+            formStatus.textContent =
+                'Sorry, your enquiry could not be submitted. Please try again.';
         }
     });
 
     phoneInput.addEventListener('input', () => {
         phoneInput.setCustomValidity('');
     });
+
+    enquiryForm.addEventListener('input', () => {
+    formStatus.textContent = '';
+     });
+     
+    // Clear the status message when the user starts a new enquiry
+    enquiryForm.addEventListener('input', () => {
+        formStatus.textContent = '';
+    });
+
+    enquiryForm.addEventListener('change', () => {
+        formStatus.textContent = '';
+    });
 }
+
 
 
 

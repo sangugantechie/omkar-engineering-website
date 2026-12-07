@@ -175,42 +175,50 @@ function openServiceModal(card) {
                 "Industrial laser cutting services for MS, SS and aluminium materials. We support precision cutting requirements for custom fabrication and industrial manufacturing applications."
         },
 
-        "Press Brake & Rolling": {
-            materials: [
-                "Mild Steel sheets",
-                "Stainless Steel sheets",
-                "Other sheet metals as per project requirements"
-            ],
-            overview:
-                "Sheet metal bending and rolling operations for industrial applications, supporting fabricated components and custom manufacturing requirements."
+      "Press Brake & Rolling": {
+    materials: [
+        "Mild Steel sheets",
+        "Stainless Steel sheets",
+        "Other sheet metals as per project requirements"
+                ],
+        specifications: [
+        "Bending: Up to 1.5 metre length – 6 mm thickness",
+        "Bending: Up to 4 metre length – 16 mm thickness",
+        "Not all types of bending are applicable",
+        "Rolling: Sheets up to 3 mm thickness"
+                       ],
+         overview:
+        "Press brake bending and sheet metal rolling services for industrial fabrication requirements, subject to the type of bending and project specifications."
         },
 
-        "Welding & Fabrication": {
-            materials: [
-                "Mild Steel (MS)",
-                "Stainless Steel (SS)",
-                "Aluminium"
-            ],
-            overview:
-                "We provide industrial metal welding and fabrication services using MS, SS and aluminium. Our fabrication work supports custom industrial components and assemblies based on customer drawings and project requirements."
+       "Welding & Fabrication": {
+         materials: [
+        "Mild Steel (MS)",
+        "Stainless Steel (SS)",
+        "Aluminium",
+        "Stainless Steel 316 (SS 316)"
+                    ],
+         overview:
+         "Custom MS, SS and aluminium fabrication based on customer drawings, including chassis skeletons, tow and passenger e-vehicle child parts, SS 316 components, jigs and fixtures. Finishing processes include buffing and grinding."
         },
 
         "Painting": {
-            materials: [
-                "Fabricated metal components",
-                "Industrial products"
-            ],
-            overview:
-                "Painting services for fabricated metal components and industrial products are arranged through our external partner facility, supporting surface finishing requirements for customer projects.."
-        },
+        materials: [
+        "Fabricated metal components",
+        "Industrial products",
+        "Metal surfaces requiring protective finishing"
+                  ],
+         overview:
+        "Special process services arranged through external partner facilities include industrial painting, powder coating, plating, passivation coating and galvanizing. These services support surface finishing and protection requirements for fabricated metal components and industrial products."
+         },
 
         "Sand Blasting": {
-            materials: [
-                "Fabricated metal surfaces",
-                "Metal components requiring surface preparation"
-            ],
-            overview:
-                "Sand blasting services for fabricated metal components and industrial products are arranged through our external partner facilities. This process helps prepare metal surfaces for subsequent finishing operations."
+    materials: [
+        "Fabricated metal surfaces",
+        "Metal components requiring surface preparation"
+                ],
+    overview:
+        "Sand blasting services for fabricated metal components and industrial products are provided through our external partner facilities. This process helps prepare metal surfaces for subsequent finishing operations."
         }
 
     };
@@ -228,8 +236,25 @@ function openServiceModal(card) {
             modalMaterials.appendChild(li);
         });
 
-        modalOverview.textContent = capability.overview;
-    }
+        // Display technical specifications
+      const modalSpecifications = document.getElementById(
+      'serviceModalSpecifications'
+      );
+
+      modalOverview.textContent = capability.overview;
+      if (modalSpecifications && capability.specifications) {
+       modalSpecifications.innerHTML = "";
+
+        capability.specifications.forEach((specification) => {
+        const li = document.createElement("li");
+        li.textContent = specification;
+        modalSpecifications.appendChild(li);
+        });
+        
+}
+
+
+    }       
 
     serviceModal.classList.add('active');
     serviceModal.setAttribute('aria-hidden', 'false');
@@ -413,7 +438,48 @@ if (
             overview:
                 "OMKAR holds ISO 9001:2015 certification. ISO 14001:2015 and ISO 45001:2019 certifications are currently under procurement."
         },
-
+       
+        {
+    description: "Special surface treatment processes for fabricated metal components.",
+    materials: [
+        "Fabricated metal components",
+        "Metal surfaces requiring surface treatment"
+    ],
+    specifications: [
+        "Shot blasting",
+        "Sand blasting",
+        "Plating / passivation coating",
+        "Galvanizing",
+        "Industrial painting"
+    ],
+    overview: "Special surface treatment processes include shot blasting, sand blasting, plating and passivation coating, galvanizing and painting."
+    },
+    {
+    description: "Metal component finishing operations.",
+    materials: [
+        "Mild Steel (MS)",
+        "Stainless Steel (SS)",
+        "Aluminium"
+    ],
+    specifications: [
+        "Buffing",
+        "Grinding"
+    ],
+    overview: "Buffing and grinding operations support surface finishing of fabricated metal components."
+   },
+   {
+    description: "Sheet metal rolling services.",
+    materials: [
+        "Different types of sheet metals"
+    ],
+    specifications: [
+        "Rolling capacity up to 3 mm sheet thickness"
+    ],
+    overview: "Sheet metal rolling operations are available for sheets up to 3 mm thickness."
+    },
+     
+     
+     
         {
             description:
                 "Powder coating services for fabricated metal components through an external partner facility.",

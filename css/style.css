@@ -713,3 +713,11 @@ img { display: block; max-width: 100%; }
     line-height: 1.6;
     color: var(--muted);
 }
+
+/* Keep all Operations card images equal in size */
+#capacity .service-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}

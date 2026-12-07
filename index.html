@@ -48,9 +48,8 @@
         <a href="#location">Location</a>
         <span class="nav-divider" aria-hidden="true">|</span>
 
-        <a href="#enquiry">Enquiry</a>
-
-        <a href="#contact" class="nav-cta">Contact us</a>
+       
+        <a href="#contact" class="nav-cta">Enquiry</a>
     </nav>
    </div>
   </header>
@@ -63,8 +62,8 @@
         <h1>Building reliable solutions through <span>engineering excellence.</span></h1>
         <p class="hero-copy">Established in 2007, Omkar Engineering & Fabrication delivers sheet-metal fabrication, laser cutting and customised engineering solutions for industrial customers.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#contact">Discuss your requirement <span>→</span></a>
-          <a class="button button-outline" href="#about">Discover Omkar</a>
+          <a class="button button-primary" href="#contact"> Enquiry <span>→</span></a>
+          <a class="button button-outline" href="#about"> Discover Omkar</a>
         </div>
       </div>
       <div class="hero-note"><span class="note-line"></span> ENGINEERED WITH PURPOSE</div>
@@ -258,6 +257,76 @@
       </div>
     </section>
 
+    <!-- Capability Details Popup -->
+<div class="service-modal" id="serviceModal">
+    <div class="service-modal-content">
+
+        <button class="service-modal-close" id="serviceModalClose">
+            &times;
+        </button>
+
+        <img id="serviceModalImage" src="" alt="">
+
+       
+        <div class="service-modal-details">
+             <h2 id="serviceModalTitle"></h2>
+
+             <p id="serviceModalDescription"></p>
+
+          <div class="service-modal-info">
+             <h3>Supported Materials</h3>
+             <ul id="serviceModalMaterials"></ul>
+          </div>
+
+        <div class="service-modal-info">
+             <h3>Capability Overview</h3>
+             <p id="serviceModalOverview"></p>
+        </div>
+    </div>
+
+
+    </div>
+</div>
+<!-- End Capability Details Popup -->
+
+
+<!-- Operations Details Popup -->
+<div class="service-modal" id="operationsModal">
+    <div class="service-modal-content">
+
+        <button class="service-modal-close" id="operationsModalClose">
+            &times;
+        </button>
+
+        <img id="operationsModalImage" src="" alt="">
+
+        <div class="service-modal-details">
+
+            <h2 id="operationsModalTitle"></h2>
+
+            <p id="operationsModalDescription"></p>
+
+            <div class="service-modal-info">
+                <h3>Details & Applications</h3>
+                <ul id="operationsModalMaterials"></ul>
+            </div>
+
+            <div class="service-modal-info">
+                <h3>Technical Specifications</h3>
+                <ul id="operationsModalSpecifications"></ul>
+            </div>
+
+            <div class="service-modal-info">
+                <h3>Capability Overview</h3>
+                <p id="operationsModalOverview"></p>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- End Operations Details Popup -->
+
+
   <section class="section services-section" id="capacity">
       <div class="container">
         <div class="section-heading">
@@ -275,20 +344,29 @@
 <article class="service-card">
     <img src="images/02_In_House_Fixtures.png" alt="Industrial manufacturing fixtures" class="service-image">
     <div class="service-icon">02</div>
-    <h3>In-house Fixtures</h3>
+    <h3>Fabrication &amp; In-house Fixtures</h3>
     <p>Fixtures for TT 50, TT 150, TT 250, e-scooter and buggy chassis applications.</p>
 </article>
 
 <article class="service-card">
-    <img src="images/03_Quality_Inspection.png" alt="Industrial quality inspection" class="service-image">
+    <img src="images/03_Bending_Operations.png"
+         alt="Industrial sheet metal bending"
+         class="service-image">
     <div class="service-icon">03</div>
-    <h3>Quality Focus</h3>
+    <h3>Bending Operations</h3>
+    <p>Sheet metal bending capabilities for industrial fabrication requirements.</p>
+</article>
+
+<article class="service-card">
+    <img src="images/03_Quality_Inspection.png" alt="Industrial quality inspection" class="service-image">
+    <div class="service-icon">04</div>
+    <h3>Quality &amp; Certifications</h3>
     <p>ISO 9001:2015 quality certification.</p>
 </article>
 
 <article class="service-card">
     <img src="images/04_Partner_Powder_Coating.png" alt="Powder coating at partner facility" class="service-image">
-    <div class="service-icon">04</div>
+    <div class="service-icon">05</div>
     <h3>Powder Coating – Partner Facility</h3>
     <p>Powder coating services for industrial components through our specialised partner facility.</p>
 </article>
@@ -378,6 +456,42 @@
       </div>
     </section>
 
+
+<!-- Project Details Popup -->
+<div class="service-modal" id="projectModal">
+    <div class="service-modal-content">
+
+        <button class="service-modal-close" id="projectModalClose">
+            &times;
+        </button>
+
+        <img id="projectModalImage" src="" alt="">
+
+        <div class="service-modal-details">
+
+            <h2 id="projectModalTitle"></h2>
+
+            <p id="projectModalCategory"></p>
+
+            <div class="service-modal-info">
+                <h3>Project Description</h3>
+                <p id="projectModalDescription"></p>
+            </div>
+
+            <div class="service-modal-info">
+                <h3>Project Details & Applications</h3>
+                <ul id="projectModalDetails"></ul>
+            </div>
+
+            <div class="service-modal-info">
+                <h3>Project Overview</h3>
+                <p id="projectModalOverview"></p>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- End Project Details Popup -->
 
   
 
@@ -581,7 +695,7 @@
         </div>
 
         <a class="button button-light" href="#enquiry">
-            Contact our team <span>→</span>
+            Enquiry<span>→</span>
         </a>
     </div>
 </section>

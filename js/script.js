@@ -114,3 +114,673 @@ if (phoneElement) {
 
     window.omkarPhonePlugin = phonePlugin;
 }
+
+
+// ======================================
+// CORE CAPABILITIES - POPUP FUNCTIONALITY
+// ======================================
+
+const serviceCards = document.querySelectorAll(
+    '#services .service-card'
+);
+
+const serviceModal = document.getElementById('serviceModal');
+const modalClose = document.getElementById('serviceModalClose');
+const modalImage = document.getElementById('serviceModalImage');
+const modalTitle = document.getElementById('serviceModalTitle');
+const modalDescription = document.getElementById('serviceModalDescription');
+const modalMaterials = document.getElementById('serviceModalMaterials');
+const modalOverview = document.getElementById('serviceModalOverview');  
+
+if (
+    serviceModal &&
+    modalClose &&
+    modalImage &&
+    modalTitle &&
+    modalDescription &&
+    modalMaterials &&
+    modalOverview
+) {
+
+    let activeCard = null;
+
+    // Open popup with the selected capability details
+   
+function openServiceModal(card) {
+
+    const image = card.querySelector('.service-image');
+    const title = card.querySelector('h3');
+    const description = card.querySelector('p');
+
+    if (!image || !title || !description) return;
+
+    activeCard = card;
+
+    // Display image and title
+    modalImage.src = image.src;
+    modalImage.alt = image.alt;
+    modalTitle.textContent = title.textContent;
+    modalDescription.textContent = description.textContent;
+
+    // Detailed information for each capability
+    const capabilityDetails = {
+
+        "Laser Cutting": {
+            materials: [
+                "Mild Steel (MS)",
+                "Stainless Steel (SS)",
+                "Aluminium"
+            ],
+            overview:
+                "Industrial laser cutting services for MS, SS and aluminium materials. We support precision cutting requirements for custom fabrication and industrial manufacturing applications."
+        },
+
+        "Press Brake & Rolling": {
+            materials: [
+                "Mild Steel sheets",
+                "Stainless Steel sheets",
+                "Other sheet metals as per project requirements"
+            ],
+            overview:
+                "Sheet metal bending and rolling operations for industrial applications, supporting fabricated components and custom manufacturing requirements."
+        },
+
+        "Welding & Fabrication": {
+            materials: [
+                "Mild Steel (MS)",
+                "Stainless Steel (SS)",
+                "Aluminium"
+            ],
+            overview:
+                "We provide industrial metal welding and fabrication services using MS, SS and aluminium. Our fabrication work supports custom industrial components and assemblies based on customer drawings and project requirements."
+        },
+
+        "Painting": {
+            materials: [
+                "Fabricated metal components",
+                "Industrial products"
+            ],
+            overview:
+                "Painting services for fabricated metal components and industrial products are arranged through our external partner facility, supporting surface finishing requirements for customer projects.."
+        },
+
+        "Sand Blasting": {
+            materials: [
+                "Fabricated metal surfaces",
+                "Metal components requiring surface preparation"
+            ],
+            overview:
+                "Sand blasting services for fabricated metal components and industrial products are arranged through our external partner facilities. This process helps prepare metal surfaces for subsequent finishing operations."
+        }
+
+    };
+
+    // Find the matching capability details
+    const capability = capabilityDetails[title.textContent.trim()];
+
+    if (capability) {
+
+        modalMaterials.innerHTML = "";
+
+        capability.materials.forEach((material) => {
+            const li = document.createElement("li");
+            li.textContent = material;
+            modalMaterials.appendChild(li);
+        });
+
+        modalOverview.textContent = capability.overview;
+    }
+
+    serviceModal.classList.add('active');
+    serviceModal.setAttribute('aria-hidden', 'false');
+
+    document.body.style.overflow = 'hidden';
+
+    modalClose.focus();
+}
+
+
+    // Close popup
+    function closeServiceModal() {
+
+        serviceModal.classList.remove('active');
+        serviceModal.setAttribute('aria-hidden', 'true');
+
+        document.body.style.overflow = '';
+
+        if (activeCard) {
+            activeCard.focus();
+        }
+    }
+
+    // Make all five capability cards clickable
+    serviceCards.forEach((card) => {
+
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-haspopup', 'dialog');
+
+        card.addEventListener('click', () => {
+            openServiceModal(card);
+        });
+
+        // Keyboard support
+        card.addEventListener('keydown', (event) => {
+
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openServiceModal(card);
+            }
+
+        });
+
+    });
+
+    // Close button
+    modalClose.addEventListener('click', closeServiceModal);
+
+    // Close when clicking outside the popup
+    serviceModal.addEventListener('click', (event) => {
+
+        if (event.target === serviceModal) {
+            closeServiceModal();
+        }
+
+    });
+
+    // Close when pressing Escape
+    document.addEventListener('keydown', (event) => {
+
+        if (
+            event.key === 'Escape' &&
+            serviceModal.classList.contains('active')
+        ) {
+            closeServiceModal();
+        }
+
+    });
+
+}
+
+
+// ======================================
+// OPERATIONS DETAILS POPUP
+// ======================================
+
+const operationsCards = document.querySelectorAll(
+    '#capacity .service-card'
+);
+
+const operationsModal = document.getElementById('operationsModal');
+const operationsClose = document.getElementById('operationsModalClose');
+const operationsImage = document.getElementById('operationsModalImage');
+const operationsTitle = document.getElementById('operationsModalTitle');
+const operationsDescription = document.getElementById(
+    'operationsModalDescription'
+);
+const operationsMaterials = document.getElementById(
+    'operationsModalMaterials'
+);
+const operationsSpecifications = document.getElementById(
+    'operationsModalSpecifications'
+);
+const operationsOverview = document.getElementById(
+    'operationsModalOverview'
+);
+
+if (
+    operationsModal &&
+    operationsClose &&
+    operationsImage &&
+    operationsTitle &&
+    operationsDescription &&
+    operationsMaterials &&
+    operationsSpecifications &&
+    operationsOverview
+) {
+    let activeOperationCard = null;
+
+    const operationDetails = [
+        {
+            description:
+                "Monthly dispatch capacity for MS, SS and aluminium products.",
+
+            materials: [
+                "Mild Steel (MS)",
+                "Stainless Steel (SS)",
+                "Aluminium"
+            ],
+
+            specifications: [
+                "Monthly dispatch capacity: 240 tonnes"
+            ],
+
+            overview:
+                "OMKAR supports industrial manufacturing and fabrication requirements with a monthly dispatch capacity of 240 tonnes."
+        },
+
+        {
+            description:
+                "Custom fabrication and manufacturing of metal components, assemblies, jigs and fixtures.",
+
+            materials: [
+                "Mild Steel (MS)",
+                "Stainless Steel (SS)",
+                "Aluminium",
+                "Special metals such as SS 316"
+            ],
+
+            specifications: [
+                "Manufacturing as per customer drawings",
+                "Skeleton and tow/passenger e-vehicle child parts",
+                "Jig and fixture manufacturing"
+            ],
+
+            overview:
+                "Manufacturing of metal components and assemblies based on customer drawings, including special metal applications, e-vehicle components, jigs and fixtures."
+        },
+
+        {
+            description:
+                "Sheet metal bending capabilities for industrial fabrication requirements.",
+
+            materials: [
+                "Sheet metal components for industrial fabrication"
+            ],
+
+            specifications: [
+                "Up to 1.5 metre length – 6 mm thickness",
+                "Up to 4 metre length – 16 mm thickness",
+                "Not all types of bending are applicable"
+            ],
+
+            overview:
+                "Bending operations are available within the specified length and thickness capacities, subject to the type of bending required."
+        },
+
+        {
+            description:
+                "Quality management and certification status.",
+
+            materials: [
+                "ISO 9001:2015 – Certified",
+                "ISO 14001:2015 – Under procurement",
+                "ISO 45001:2019 – Under procurement"
+            ],
+
+            specifications: [],
+
+            overview:
+                "OMKAR holds ISO 9001:2015 certification. ISO 14001:2015 and ISO 45001:2019 certifications are currently under procurement."
+        },
+
+        {
+            description:
+                "Powder coating services for fabricated metal components through an external partner facility.",
+
+            materials: [
+                "Fabricated metal components",
+                "Industrial products"
+            ],
+
+            specifications: [
+                "Service provided through an external partner facility",
+                "Not an in-house facility"
+            ],
+
+            overview:
+                "Powder coating services are arranged through an external partner facility to support surface finishing requirements for customer projects."
+        }
+    ];
+
+    function populateOperationList(listElement, items) 
+    {
+    const section = listElement.closest('.service-modal-info');
+
+    listElement.innerHTML = "";
+
+    if (items.length === 0) {
+        section.style.display = "none";
+        return;
+    }
+
+    section.style.display = "";
+
+    items.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        listElement.appendChild(li);
+    });
+    }
+
+    function openOperationsModal(card, index) {
+        const image = card.querySelector('.service-image');
+        const title = card.querySelector('h3');
+        const description = card.querySelector('p');
+        const details = operationDetails[index];
+
+        if (!image || !title || !description || !details) return;
+
+        activeOperationCard = card;
+
+        operationsImage.src = image.src;
+        operationsImage.alt = image.alt;
+        operationsTitle.textContent = title.textContent;
+        operationsDescription.textContent = details.description;
+
+        populateOperationList(
+            operationsMaterials,
+            details.materials
+        );
+
+        populateOperationList(
+            operationsSpecifications,
+            details.specifications
+        );
+
+        operationsOverview.textContent = details.overview;
+
+        serviceModal.classList.remove('active');
+        operationsModal.classList.add('active');
+
+        operationsModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        operationsClose.focus();
+    }
+
+    function closeOperationsModal() {
+        operationsModal.classList.remove('active');
+        operationsModal.setAttribute('aria-hidden', 'true');
+
+        document.body.style.overflow = '';
+
+        if (activeOperationCard) {
+            activeOperationCard.focus();
+        }
+    }
+
+    operationsCards.forEach((card, index) => {
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-haspopup', 'dialog');
+
+        card.addEventListener('click', () => {
+            openOperationsModal(card, index);
+        });
+
+        card.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openOperationsModal(card, index);
+            }
+        });
+    });
+
+    operationsClose.addEventListener(
+        'click',
+        closeOperationsModal
+    );
+
+    operationsModal.addEventListener('click', (event) => {
+        if (event.target === operationsModal) {
+            closeOperationsModal();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (
+            event.key === 'Escape' &&
+            operationsModal.classList.contains('active')
+        ) {
+            closeOperationsModal();
+        }
+    });
+}
+
+
+// ======================================
+// PROJECT DETAILS POPUP
+// ======================================
+
+const projectCards = document.querySelectorAll(
+    '#projects .project-card'
+);
+
+const projectModal = document.getElementById('projectModal');
+const projectClose = document.getElementById('projectModalClose');
+const projectImage = document.getElementById('projectModalImage');
+const projectTitle = document.getElementById('projectModalTitle');
+const projectCategory = document.getElementById('projectModalCategory');
+const projectDescription = document.getElementById(
+    'projectModalDescription'
+);
+const projectDetailsList = document.getElementById('projectModalDetails');
+const projectOverview = document.getElementById('projectModalOverview');
+
+if (
+    projectModal &&
+    projectClose &&
+    projectImage &&
+    projectTitle &&
+    projectCategory &&
+    projectDescription &&
+    projectDetailsList &&
+    projectOverview
+) {
+    let activeProjectCard = null;
+
+    const projectDetails = [
+        {
+            category: "Chassis",
+            description:
+                "Manufacturing of chassis skeleton structures for industrial and vehicle-related applications.",
+
+            details: [
+                "Chassis skeleton structures",
+                "Fabrication based on project requirements"
+            ],
+
+            overview:
+                "OMKAR undertakes chassis skeleton manufacturing as part of its fabrication and engineering capabilities."
+        },
+
+        {
+            category: "E-Vehicle Components",
+            description:
+                "Manufacturing of e-vehicle assembly and fitment parts using SS, aluminium, MS and special materials.",
+
+            details: [
+                "E-vehicle assembly and fitment parts",
+                "Stainless Steel (SS)",
+                "Aluminium",
+                "Mild Steel (MS)",
+                "Special materials"
+            ],
+
+            overview:
+                "Fabrication of components for e-vehicle assembly and fitment applications using the materials identified for this project."
+        },
+
+        {
+            category: "Railway",
+            description:
+                "Fabrication of railway products using stainless steel and mild steel.",
+
+            details: [
+                "Railway products",
+                "Stainless Steel (SS)",
+                "Mild Steel (MS)"
+            ],
+
+            overview:
+                "Manufacturing of fabricated railway-related products in SS and MS, according to project requirements."
+        },
+
+        {
+            category: "Agriculture",
+            description:
+                "Fabrication and manufacturing of agricultural machinery products.",
+
+            details: [
+                "Agricultural machinery products",
+                "Fabricated metal components"
+            ],
+
+            overview:
+                "OMKAR undertakes manufacturing of agricultural machinery products as part of its industrial fabrication work."
+        },
+
+        {
+            category: "Powder Coating",
+            description:
+                "Powder coating booth assembly products for industrial applications.",
+
+            details: [
+                "Powder coating booth assembly products",
+                "Industrial fabricated components"
+            ],
+
+            overview:
+                "This project showcases powder coating booth assembly products. Powder coating services are arranged through an external partner facility."
+        },
+
+        {
+            category: "Tanks",
+            description:
+                "Manufacturing of oil tanks and fuel tanks for industrial applications.",
+
+            details: [
+                "Oil tanks",
+                "Fuel tanks",
+                "Fabricated tank products"
+            ],
+
+            overview:
+                "OMKAR undertakes oil tank and fuel tank manufacturing as part of its fabrication capabilities."
+        },
+
+        {
+            category: "Leakage-Proof Products",
+            description:
+                "Manufacturing of leakage-proof fabricated products for industrial requirements.",
+
+            details: [
+                "Leakage-proof products",
+                "Fabricated metal assemblies"
+            ],
+
+            overview:
+                "This project showcases leakage-proof fabricated products. Specific testing methods and pressure ratings should be confirmed with the client."
+        },
+
+        {
+            category: "Bending",
+            description:
+                "Sheet metal bending operations for industrial fabrication requirements.",
+
+            details: [
+                "Bending operations",
+                "Sheet metal components",
+                "Capacity: up to 1.5 metres length and 6 mm thickness",
+                "Capacity: up to 4 metres length and 16 mm thickness",
+                "Not all types of bending are applicable"
+            ],
+
+            overview:
+                "Bending operations are available within the specified length and thickness capacities, subject to the type of bending required."
+        },
+
+        {
+            category: "Laser Cutting",
+            description:
+                "Laser-cut product manufacturing for industrial fabrication applications.",
+
+            details: [
+                "Laser-cut products",
+                "MS cutting capacity up to 40 mm, as stated in the project showcase"
+            ],
+
+            overview:
+                "This project showcases laser-cut MS products. Additional machine specifications and material-wise cutting capacities should be confirmed with the client."
+        }
+    ];
+
+    function openProjectModal(card, index) {
+        const image = card.querySelector('img');
+        const title = card.querySelector('h3');
+        const category = card.querySelector('.project-label span');
+        const details = projectDetails[index];
+
+        if (!image || !title || !category || !details) return;
+
+        activeProjectCard = card;
+
+        projectImage.src = image.src;
+        projectImage.alt = image.alt;
+        projectTitle.textContent = title.textContent;
+        projectCategory.textContent = details.category;
+        projectDescription.textContent = details.description;
+        projectOverview.textContent = details.overview;
+
+        projectDetailsList.innerHTML = "";
+
+        details.details.forEach((item) => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            projectDetailsList.appendChild(li);
+        });
+
+        projectModal.classList.add('active');
+        projectModal.setAttribute('aria-hidden', 'false');
+
+        document.body.style.overflow = 'hidden';
+
+        projectClose.focus();
+    }
+
+    function closeProjectModal() {
+        projectModal.classList.remove('active');
+        projectModal.setAttribute('aria-hidden', 'true');
+
+        document.body.style.overflow = '';
+
+        if (activeProjectCard) {
+            activeProjectCard.focus();
+        }
+    }
+
+    projectCards.forEach((card, index) => {
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-haspopup', 'dialog');
+
+        card.addEventListener('click', () => {
+            openProjectModal(card, index);
+        });
+
+        card.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openProjectModal(card, index);
+            }
+        });
+    });
+
+    projectClose.addEventListener('click', closeProjectModal);
+
+    projectModal.addEventListener('click', (event) => {
+        if (event.target === projectModal) {
+            closeProjectModal();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (
+            event.key === 'Escape' &&
+            projectModal.classList.contains('active')
+        ) {
+            closeProjectModal();
+        }
+    });
+}

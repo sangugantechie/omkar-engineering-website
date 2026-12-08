@@ -175,21 +175,25 @@ function openServiceModal(card) {
                 "Industrial laser cutting services for MS, SS and aluminium materials. We support precision cutting requirements for custom fabrication and industrial manufacturing applications."
         },
 
-      "Press Brake & Rolling": {
+      
+"Press Braking & Bending": {
     materials: [
-        "Mild Steel sheets",
-        "Stainless Steel sheets",
+        "Mild Steel (MS) sheets",
+        "Stainless Steel (SS) sheets",
         "Other sheet metals as per project requirements"
-                ],
-        specifications: [
-        "Bending: Up to 1.5 metre length – 6 mm thickness",
-        "Bending: Up to 4 metre length – 16 mm thickness",
-        "Not all types of bending are applicable",
-        "Rolling: Sheets up to 3 mm thickness"
-                       ],
-         overview:
-        "Press brake bending and sheet metal rolling services for industrial fabrication requirements, subject to the type of bending and project specifications."
-        },
+    ],
+
+    specifications: [
+        "Durma – 320 Ton, 4 metre length",
+        "Havoc – 60 Ton, 1.5 metre length",
+        "Omkar – 1 Manual Press Brake",
+        "Omkar – 2 Manual Hydraulic Press Brake"
+    ],
+
+    overview:
+        "OMKAR ENGINEERING AND FABRICATION provides press braking and bending services using industrial and manual press brake machines to meet different sheet metal fabrication requirements."
+},
+
 
        "Welding & Fabrication": {
          materials: [
@@ -219,7 +223,24 @@ function openServiceModal(card) {
                 ],
     overview:
         "Sand blasting services for fabricated metal components and industrial products are provided through our external partner facilities. This process helps prepare metal surfaces for subsequent finishing operations."
-        }
+        },
+
+     "Rolling": {
+    materials: [
+        "Mild Steel (MS) sheets",
+        "Stainless Steel (SS) sheets",
+        "Other sheet metals as per project requirements"
+               ],
+
+    specifications: [
+        "Current facility: 3 mm manual rolling machine",
+        "Future expansion: 12 mm rolling machine planned"
+                   ],
+
+    overview:
+        "OMKAR ENGINEERING AND FABRICATION provides sheet metal rolling services using a manual rolling machine with a current capacity of up to 3 mm. A 12 mm rolling machine is planned as part of future capacity expansion."
+          },
+
 
     };
 

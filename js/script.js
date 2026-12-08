@@ -850,3 +850,156 @@ if (
         }
     });
 }
+
+
+// ======================================
+// VISION, MISSION & QUALITY POLICY POPUP
+// ======================================
+
+const valuesCards = document.querySelectorAll(
+    '#vision-mission .value-card'
+);
+
+const valuesModal = document.getElementById('valuesModal');
+const valuesClose = document.getElementById('valuesModalClose');
+const valuesImage = document.getElementById('valuesModalImage');
+const valuesTitle = document.getElementById('valuesModalTitle');
+const valuesDescription = document.getElementById(
+    'valuesModalDescription'
+);
+const valuesDetails = document.getElementById('valuesModalDetails');
+const valuesInfo = document.getElementById('valuesModalInfo');
+
+if (
+    valuesModal &&
+    valuesClose &&
+    valuesImage &&
+    valuesTitle &&
+    valuesDescription &&
+    valuesDetails &&
+    valuesInfo
+) {
+    let activeValuesCard = null;
+
+   
+const valuesContent = [
+    {
+        description:
+            "To become a trusted name in engineering and fabrication by delivering reliable, high-quality products and services. We aim to achieve excellence through continuous improvement, modern manufacturing practices and a skilled workforce. We aspire to build long-term customer relationships while contributing to industrial growth through socially and environmentally responsible operations.",
+        points: [
+            "Strive for leadership and excellence in engineering and fabrication.",
+            "Deliver reliable products that meet customer expectations.",
+            "Adopt improved manufacturing practices and technologies.",
+            "Build lasting relationships through trust and commitment.",
+            "Promote socially and environmentally responsible operations."
+        ]
+    },
+
+    {
+        description:
+            "To produce and continually develop quality engineering and fabrication products at competitive prices. We are committed to understanding customer requirements, maintaining efficient manufacturing processes and delivering dependable solutions. Through teamwork, technical development and continuous improvement, we strive to serve our customers with integrity while fostering an environment where innovation and environmental responsibility can thrive.",
+        points: [
+            "Understand and fulfil customer requirements.",
+            "Maintain consistent product quality and timely delivery.",
+            "Continuously improve manufacturing processes.",
+            "Encourage teamwork, innovation and technical development.",
+            "Provide competitive and dependable engineering solutions.",
+            "Conduct business with integrity and responsibility."
+        ]
+    },
+
+    {
+        description:
+            "At OMKAR ENGINEERING AND FABRICATION, quality is an essential part of every stage of our work. We are committed to meeting customer requirements, maintaining consistent product standards and continually improving the effectiveness of our Quality Management System.",
+        points: [
+            "Deliver quality products and services on time.",
+            "Continually improve our Quality Management System.",
+            "Communicate our quality policy effectively.",
+            "Standardise, audit and improve our procedures.",
+            "Seek customer feedback and address it appropriately."
+        ]
+    }
+];
+
+
+    function openValuesModal(card, index) {
+        const image = card.querySelector('img');
+        const title = card.querySelector('h3');
+        const details = valuesContent[index];
+
+        if (!image || !title || !details) return;
+
+        activeValuesCard = card;
+
+        valuesImage.src = image.src;
+        valuesImage.alt = image.alt;
+        valuesTitle.textContent = title.textContent;
+        valuesDescription.textContent = details.description;
+
+        valuesDetails.innerHTML = "";
+
+        if (details.points.length === 0) {
+            valuesInfo.style.display = "none";
+        } else {
+            valuesInfo.style.display = "";
+
+            details.points.forEach((point) => {
+                const li = document.createElement("li");
+                li.textContent = point;
+                valuesDetails.appendChild(li);
+            });
+        }
+
+        valuesModal.classList.add('active');
+        valuesModal.setAttribute('aria-hidden', 'false');
+
+        document.body.style.overflow = 'hidden';
+
+        valuesClose.focus();
+    }
+
+    function closeValuesModal() {
+        valuesModal.classList.remove('active');
+        valuesModal.setAttribute('aria-hidden', 'true');
+
+        document.body.style.overflow = '';
+
+        if (activeValuesCard) {
+            activeValuesCard.focus();
+        }
+    }
+
+    valuesCards.forEach((card, index) => {
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-haspopup', 'dialog');
+
+        card.addEventListener('click', () => {
+            openValuesModal(card, index);
+        });
+
+        card.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openValuesModal(card, index);
+            }
+        });
+    });
+
+    valuesClose.addEventListener('click', closeValuesModal);
+
+    valuesModal.addEventListener('click', (event) => {
+        if (event.target === valuesModal) {
+            closeValuesModal();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (
+            event.key === 'Escape' &&
+            valuesModal.classList.contains('active')
+        ) {
+            closeValuesModal();
+        }
+    });
+}

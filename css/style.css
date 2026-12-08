@@ -721,3 +721,173 @@ img { display: block; max-width: 100%; }
     object-fit: cover;
     display: block;
 }
+
+/* ===================================
+   HOME PAGE TRUST STRIP HOVER TOOLTIPS
+=================================== */
+
+.trust-strip {
+    position: relative;
+    z-index: 5;
+    overflow: visible;
+}
+
+.trust-inner {
+    overflow: visible;
+}
+
+.trust-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
+    padding: 12px 8px;
+    text-align: center;
+    transition: color 0.3s ease;
+}
+
+.trust-label {
+    display: inline-block;
+    transition: color 0.3s ease;
+}
+
+/* Orange text on hover or keyboard focus */
+.trust-item:hover .trust-label,
+.trust-item:focus-visible .trust-label,
+.trust-item:focus .trust-label {
+    color: #ff8a24;
+}
+
+/* Tooltip */
+
+.trust-tooltip {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 6px);
+    bottom: auto;
+    transform: translate(-50%, -6px);
+    width: 240px;
+    padding: 8px 12px;
+    background: #0b1f38;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    border: 1px solid rgba(255, 138, 36, 0.7);
+    border-top: 3px solid #ff8a24;
+    border-radius: 7px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 20;
+}
+
+
+/* Small tooltip arrow */
+
+.trust-tooltip::after {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #e88932;
+}
+
+
+/* Show tooltip on hover and keyboard focus */
+.trust-item:hover .trust-tooltip,
+.trust-item:focus .trust-tooltip,
+.trust-item:focus-visible .trust-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .trust-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 12px;
+    }
+
+    .trust-item {
+        padding: 10px 5px;
+    }
+
+    .trust-tooltip {
+        width: min(240px, 75vw);
+    }
+}
+
+
+/* Vision, Mission & Quality Policy - Hover Effects */
+
+#vision-mission .value-card {
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#vision-mission .value-card h3 {
+    transition: color 0.3s ease;
+}
+
+#vision-mission .value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+}
+
+#vision-mission .value-card:hover h3 {
+    color: #f28c28;
+}
+
+
+/* =====================================
+   CAPABILITIES, OPERATIONS & PROJECTS
+   CARD HOVER EFFECTS
+===================================== */
+
+/* Make cards clickable */
+#services .service-card,
+#capacity .service-card,
+#projects .project-card {
+    cursor: pointer;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Smooth title transition */
+#capabilities .service-card h3,
+#capacity .service-card h3,
+#projects .project-card h3 {
+    transition: color 0.3s ease;
+}
+
+/* Card hover */
+#services .service-card:hover,
+#capacity .service-card:hover,
+#projects .project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+}
+
+/* Title colour on hover */
+#services .service-card:hover h3,
+#capacity .service-card:hover h3,
+#projects .project-card:hover h3 {
+    color: #f28c28;
+}
+

@@ -69,12 +69,41 @@
       <div class="hero-note"><span class="note-line"></span> ENGINEERED WITH PURPOSE</div>
     </section>
 
-    <section class="trust-strip">
-      <div class="container trust-inner">
-        <p>YOUR ENGINEERING & FABRICATION PARTNER</p>
-        <span>Quality-minded approach</span><span>Practical solutions</span><span>Customer-focused service</span>
-      </div>
-    </section>
+   
+<section class="trust-strip">
+  <div class="container trust-inner">
+
+    <button class="trust-item" type="button">
+      <span class="trust-label">YOUR ENGINEERING & FABRICATION PARTNER</span>
+      <span class="trust-tooltip">
+        Supporting industrial requirements with reliable fabrication solutions.
+      </span>
+    </button>
+
+    <button class="trust-item" type="button">
+      <span class="trust-label">QUALITY-MINDED APPROACH</span>
+      <span class="trust-tooltip">
+        Maintaining quality at every stage, from fabrication to final inspection.
+      </span>
+    </button>
+
+    <button class="trust-item" type="button">
+      <span class="trust-label">PRACTICAL SOLUTIONS</span>
+      <span class="trust-tooltip">
+        Delivering solutions based on customer drawings and project requirements.
+      </span>
+    </button>
+
+    <button class="trust-item" type="button">
+      <span class="trust-label">CUSTOMER-FOCUSED SERVICE</span>
+      <span class="trust-tooltip">
+        Working closely with customers to understand and meet their requirements.
+      </span>
+    </button>
+
+  </div>
+</section>
+
 
     <section class="section about-section" id="about">
       <div class="container two-column">
@@ -164,39 +193,23 @@
         <div class="values-grid">
             <article class="value-card">
                  <div class="value-icon">01</div>
-                <img src="images/01_vision_indian_omkar_engineering_team.jpg" alt="Omkar Engineering team working together">
-                <h3>Our Vision</h3>
-                <p>
-                    To strive for leadership and excellence in all the
-                    products and services we provide, through socially
-                    and environmentally responsible means.
-                </p>
+                 <img src="images/vision_engineering_future.png" alt="Omkar Engineering team working together">
+                 <h3>Our Vision</h3>
+                
             </article>
 
             <article class="value-card">
                 <div class="value-icon">02</div>
-                <img src="images/02_mission_indian_omkar_welding_team.jpg" alt="OMKAR team working on welding and fabrication">
+                <img src="images/mission_industrial_processes.png" alt="OMKAR team working on welding and fabrication">
                 <h3>Our Mission</h3>
-                <p>
-                    To produce and continually develop quality products
-                    at competitive prices while fostering an environment
-                    where environmental technologies can thrive. We strive
-                    to serve our customers with the utmost integrity and
-                    ensure their complete satisfaction.
-                </p>
+               
             </article>
 
             <article class="value-card">
                 <div class="value-icon">03</div>
-                <img src="images/03_quality_indian_omkar_inspection.jpg" alt="OMKAR team inspecting engineering quality">
+                <img src="images/a_high_resolution_cinematic_industrial_close_up.png" alt="OMKAR team inspecting engineering quality">
                 <h3>Our Quality Policy</h3>
-                <ul>
-                    <li>Deliver quality products and services on time.</li>
-                    <li>Continually improve our Quality Management System.</li>
-                    <li>Communicate our quality policy effectively.</li>
-                    <li>Standardise, audit and improve our procedures.</li>
-                    <li>Seek customer feedback and address it appropriately.</li>
-                </ul>
+                
             </article>
         </div>
     </div>
@@ -328,6 +341,33 @@
     </div>
 </div>
 <!-- End Operations Details Popup -->
+
+
+<!-- Vision, Mission & Quality Policy Popup -->
+<div class="service-modal" id="valuesModal" aria-hidden="true">
+    <div class="service-modal-content">
+
+        <button class="service-modal-close" id="valuesModalClose" aria-label="Close popup">
+            &times;
+        </button>
+
+        <img id="valuesModalImage" src="" alt="">
+
+        <div class="service-modal-details">
+            <h2 id="valuesModalTitle"></h2>
+
+            <p id="valuesModalDescription"></p>
+
+            <div class="service-modal-info" id="valuesModalInfo">
+                <h3 id="valuesModalDetailsHeading">Key Points</h3>
+                <ul id="valuesModalDetails"></ul>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- End Vision, Mission & Quality Policy Popup -->
+
 
 <!-- ig id="operations" not operation its #capacity -->
   <section class="section services-section" id="capacity">

@@ -195,16 +195,41 @@ function openServiceModal(card) {
 },
 
 
-       "Welding & Fabrication": {
-         materials: [
+      
+"Welding Operations": {
+    materials: [
+        "Mild Steel (MS)",
+        "Aluminium"
+    ],
+    specifications: [
+        "MIG – 250 amps: 12 machines for MS welding",
+        "MIG – 500 amps: 4 machines for MS welding",
+        "MIG – 500 amps: 1 machine for aluminium welding",
+        "TIG welding: 3 machines",
+        "Laser welding machine available",
+        "Spot welding machine available"
+    ],
+    overview:
+        "OMKAR provides industrial welding services using MIG, TIG, laser and spot welding equipment for metal components and fabrication requirements."
+ },
+
+"Fabrication": {
+    materials: [
         "Mild Steel (MS)",
         "Stainless Steel (SS)",
-        "Aluminium",
-        "Stainless Steel 316 (SS 316)"
-                    ],
-         overview:
-         "Custom MS, SS and aluminium fabrication based on customer drawings, including chassis skeletons, tow and passenger e-vehicle child parts, SS 316 components, jigs and fixtures. Finishing processes include buffing and grinding."
-        },
+        "Stainless Steel 316 (SS 316)",
+        "Aluminium"
+    ],
+    specifications: [
+        "Custom metal fabrication based on customer drawings",
+        "Fabrication of EV components and structural assemblies",
+        "Manufacturing of jigs and fixtures",
+        "Special metal fabrication using SS 316 and aluminium"
+    ],
+    overview:
+        "OMKAR ENGINEERING AND FABRICATION provides custom metal fabrication solutions for industrial applications, including MS, SS and aluminium components, EV parts, structural assemblies, jigs and fixtures based on customer drawings."
+  },
+
 
         "Painting": {
         materials: [

@@ -876,7 +876,7 @@ img { display: block; max-width: 100%; }
 
 #vision-mission .value-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 10px 25px rgba(233, 91, 69, 0.25);
 }
 
 #vision-mission .value-card:hover h3 {
@@ -905,12 +905,13 @@ img { display: block; max-width: 100%; }
     transition: color 0.3s ease;
 }
 
+
 /* Card hover */
 #services .service-card:hover,
 #capacity .service-card:hover,
 #projects .project-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 10px 25px rgba(233, 91, 69, 0.25);
 }
 
 /* Title colour on hover */

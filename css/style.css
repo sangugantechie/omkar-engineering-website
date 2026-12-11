@@ -245,17 +245,62 @@ img { display: block; max-width: 100%; }
     margin-top: 35px;
 }
 
+
+/* Partner flip card */
 .partner-card {
-    background: #ffffff;
-    border: 1px solid #e1e7ed;
-    overflow: hidden;
+    perspective: 1000px;
+    background: transparent;
+    border: none;
+    overflow: visible;
+    min-height: 460px;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .partner-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 12px 30px rgba(10, 28, 52, 0.12);
+    box-shadow: 0 12px 30px rgba(233, 91, 69, 0.25);
 }
+
+.partner-card-inner {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    transform-style: preserve-3d;
+    transition: transform 0.7s ease;
+}
+
+.partner-card.is-flipped .partner-card-inner {
+    transform: rotateY(180deg);
+}
+
+.partner-card-front,
+.partner-card-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: #ffffff;
+    border: 1px solid #e1e7ed;
+    overflow: hidden;
+}
+
+.partner-card-back {
+    transform: rotateY(180deg);
+    padding: 22px 18px;
+    border-top: 3px solid #ed9b3e;
+}
+
+/* Image zoom on hover */
+.partner-card-front img {
+    transition: transform 0.5s ease;
+}
+
+.partner-card:hover .partner-card-front img {
+    transform: scale(1.05);
+}
+
 
 .partner-card img {
     display: block;
@@ -281,6 +326,278 @@ img { display: block; max-width: 100%; }
     color: #66758a;
     font-size: 14px;
     margin: 0;
+}
+
+.partner-card:nth-child(2) .partner-info h3 {
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.partner-card:nth-child(4) .partner-info h3 {
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+/* Consistent partner card text alignment */
+.partner-info {
+    min-height: 125px;
+    display: flex;
+    flex-direction: column;
+}
+
+.partner-info h3 {
+    min-height: 48px;
+}
+
+.partner-info p {
+    margin-bottom: 8px;
+}
+
+.partner-hint {
+    margin-top: auto;
+    display: block;
+}
+
+
+/* Premium partner profile styling */
+.partner-card-front {
+    display: flex;
+    align-items: stretch;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.97),
+        rgba(234, 241, 250, 0.92),
+        rgba(220, 232, 245, 0.88)
+    );
+    border: 1px solid #d3dfec;
+    border-top: 3px solid #ed9b3e;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(11, 29, 53, 0.08);
+    transition: all 0.4s ease;
+}
+
+.partner-card:hover .partner-card-front {
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #e3edf9,
+        #d4e3f3
+    );
+    box-shadow: 0 18px 38px rgba(11, 29, 53, 0.16);
+}
+
+
+.partner-card-front .partner-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    min-height: 100%;
+    padding: 28px 22px;
+    border-top: none;
+}
+
+.partner-label {
+    color: #d98232;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.partner-card-front .partner-info h3 {
+    color: #0b1d35;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.35;
+    margin: 0 0 10px;
+    min-height: auto;
+}
+
+.partner-role {
+    color: #d98232;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+}
+
+.partner-description {
+    color: #617187;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.8;
+    margin: 0 0 20px;
+}
+
+.partner-hint {
+    color: #0b1d35;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: auto;
+    display: inline-block;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.partner-card:hover .partner-hint {
+    color: #d98232;
+    transform: translateX(5px);
+}
+
+/* Smooth interaction */
+.partner-card {
+    cursor: pointer;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.partner-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 35px rgba(11, 29, 53, 0.13);
+}
+
+.partner-card:focus-visible {
+    outline: 3px solid #ed9b3e;
+    outline-offset: 4px;
+}
+
+/* Partner photograph on the reverse side */
+.partner-photo {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.partner-back-info {
+    padding: 18px 20px;
+    color: #617187;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.partner-back-info h3 {
+    color: #0b1d35;
+    font-size: 19px;
+    margin: 0 0 8px;
+}
+
+
+/* Consistent partner card typography */
+
+.partner-card-front .partner-info h3 {
+    font-family: 'DM Sans', sans-serif;
+    color: #102944;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0 0 10px;
+}
+
+.partner-card-front .partner-role {
+    color: #c8792d;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.partner-card-front .partner-description {
+    color: #52677f;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.partner-card-front .partner-hint {
+    color: #102944;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Premium partner card enhancements */
+
+/* Apply the glass background to every card */
+.partner-card .partner-card-front {
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #edf3fb 55%,
+        #dce8f6 100%
+    );
+    border: 1px solid #d3dfec;
+    border-top: 3px solid #ed9b3e;
+    box-shadow: 0 8px 24px rgba(237, 155, 62, 0.13);
+    transition: background 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+}
+
+/* Orange shadow on hover */
+.partner-card:hover .partner-card-front {
+    box-shadow:
+        0 12px 28px rgba(237, 155, 62, 0.24),
+        0 18px 35px rgba(11, 29, 53, 0.10);
+    border-top-color: #e98225;
+}
+
+/* Partner names */
+.partner-card-front .partner-info h3 {
+    color: #102944;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.4;
+    transition: color 0.35s ease, transform 0.35s ease;
+}
+
+/* Distinctive Business Development label */
+.partner-label {
+    color: #b47a36;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    transition: letter-spacing 0.35s ease;
+}
+
+/* Designations */
+.partner-card-front .partner-info p:not(.partner-description) {
+    color: #c8792d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+/* Introduction text */
+.partner-card-front .partner-info .partner-description {
+    color: #52677f;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* Profile prompt */
+.partner-card-front .partner-hint {
+    color: #102944;
+    font-size: 14px;
+    font-weight: 700;
+    transition: color 0.35s ease, transform 0.35s ease;
+}
+
+/* Text animation on hover */
+.partner-card:hover .partner-card-front .partner-info h3 {
+    color: #102944;
+    transform: translateX(4px);
+}
+
+.partner-card:hover .partner-card-front .partner-label {
+    letter-spacing: 2.4px;
+}
+
+.partner-card:hover .partner-card-front .partner-hint {
+    color: #d97725;
+    transform: translateX(5px);
 }
 
 /* Tablet */
@@ -983,3 +1300,250 @@ footer .brand-name small {
         display: inline-block;
     }
 }
+
+
+/* =========================================
+   PARTNER CARDS - CONSISTENT FRONT & BACK
+   ========================================= */
+
+/* Keep both faces inside the same card frame */
+.partner-card,
+.partner-card-inner {
+    box-sizing: border-box;
+}
+
+.partner-card {
+    min-height: 460px;
+}
+
+.partner-card-inner {
+    height: 460px;
+}
+
+/* Identical frame for both sides */
+.partner-card-front,
+.partner-card-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d3dfec;
+    border-top: 3px solid #ed9b3e;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Front face */
+.partner-card-front {
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #edf3fb 55%,
+        #dce8f6 100%
+    );
+}
+
+/* Back face */
+.partner-card-back {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #edf3fb 55%,
+        #dce8f6 100%
+    );
+    transform: rotateY(180deg);
+}
+
+/* Partner photograph */
+.partner-card-back .partner-photo {
+    display: block;
+    width: 100%;
+    height: 220px;
+    flex: 0 0 220px;
+    object-fit: cover;
+    object-position: center 20%;
+    margin: 0;
+}
+
+/* Back-side content alignment */
+.partner-back-info {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 20px;
+    box-sizing: border-box;
+    color: #52677f;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Consistent partner name */
+.partner-back-info h3 {
+    width: 100%;
+    color: #102944;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0 0 8px;
+}
+
+/* Consistent designation */
+.partner-back-info .partner-role {
+    margin: 0 0 12px;
+    color: #c8792d;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+/* Description spacing */
+.partner-back-info > p:not(.partner-role) {
+    margin: 0;
+    color: #52677f;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+/* Keep return hint at the bottom */
+.partner-back-info .partner-hint {
+    margin-top: auto;
+    padding-top: 12px;
+    color: #102944;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Preserve consistent hover behaviour */
+.partner-card:hover {
+    transform: translateY(-5px);
+}
+
+.partner-card:hover .partner-card-inner {
+    /* Keep the existing flip animation */
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .partners-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+    .partners-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .partner-card,
+    .partner-card-inner {
+        min-height: 460px;
+        height: 460px;
+    }
+}
+
+/* =====================================
+   MOBILE PARTNER CARD OPTIMIZATION
+===================================== */
+
+@media (max-width: 550px) {
+
+    .partner-card-front,
+    .partner-card-back {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    .partner-card-front {
+        background: linear-gradient(
+            135deg,
+            #ffffff 0%,
+            #edf3fb 55%,
+            #dce8f6 100%
+        );
+    }
+
+    .partner-info {
+        padding: 24px 22px;
+    }
+
+    .partner-card-front .partner-info h3 {
+        font-size: 21px;
+        line-height: 1.4;
+    }
+
+    .partner-card-front .partner-description {
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .partner-card {
+        box-shadow: 0 6px 18px rgba(11, 29, 53, 0.08);
+    }
+
+    .partner-card:hover {
+        transform: none;
+    }
+}
+
+
+/* =====================================
+   MOBILE PARTNER TYPOGRAPHY - DARKER
+===================================== */
+
+@media (max-width: 550px) {
+
+    .partner-card-front .partner-label {
+        color: #A85B18;
+        font-weight: 800;
+    }
+
+    .partner-card-front .partner-info h3 {
+        color: #102944;
+        font-weight: 800;
+    }
+
+    .partner-card-front .partner-role {
+        color: #C76A19;
+        font-weight: 800;
+    }
+
+    .partner-card-front .partner-description {
+        color: #344B63;
+        font-weight: 500;
+    }
+
+    .partner-card-front .partner-hint {
+        color: #C76A19;
+        font-weight: 800;
+    }
+
+}
+
+
+/* =====================================
+   PARTNER CARDS - ORANGE SHADOW EFFECT
+===================================== */
+
+/* Subtle orange shadow by default */
+.partner-card .partner-card-front,
+.partner-card .partner-card-back {
+    box-shadow: 0 8px 22px rgba(233, 91, 69, 0.12);
+    transition: box-shadow 0.3s ease;
+}
+
+/* Same hover effect as Capabilities section */
+.partner-card:hover .partner-card-front,
+.partner-card:hover .partner-card-back {
+    box-shadow: 0 10px 25px rgba(233, 91, 69, 0.25);
+}
+

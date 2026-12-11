@@ -1049,3 +1049,29 @@ const valuesContent = [
         }
     });
 }
+
+/* Partner Card Flip Interaction */
+
+document.querySelectorAll('.partner-card').forEach((card) => {
+
+    // Only activate cards that have the new flip structure
+    if (!card.querySelector('.partner-card-inner')) return;
+
+    function flipCard() {
+        const isFlipped = card.classList.toggle('is-flipped');
+
+        card.setAttribute('aria-expanded', String(isFlipped));
+    }
+
+    // Mouse click and mobile tap
+    card.addEventListener('click', flipCard);
+
+    // Keyboard accessibility
+    card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            flipCard();
+        }
+    });
+
+});

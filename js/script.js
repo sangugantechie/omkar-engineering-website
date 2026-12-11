@@ -1075,3 +1075,68 @@ document.querySelectorAll('.partner-card').forEach((card) => {
     });
 
 });
+
+
+/* =========================================
+   OMKAR - INTERACTIVE CURSOR GRID
+   HOME + ABOUT SECTIONS
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // Check pointer and accessibility preferences
+    const finePointer = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    );
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    if (!finePointer.matches || reducedMotion.matches) return;
+
+    // Target only Home and About
+    const sections = document.querySelectorAll("#home, #about");
+
+    sections.forEach(section => {
+
+        const effect = section.querySelector(".cursor-grid-effect");
+
+        if (!effect) return;
+
+        let animationFrame = null;
+
+        // Track mouse movement
+        section.addEventListener("pointermove", event => {
+
+            const rect = section.getBoundingClientRect();
+
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+
+            cancelAnimationFrame(animationFrame);
+
+            animationFrame = requestAnimationFrame(() => {
+
+                effect.style.setProperty("--cursor-x", `${x}px`);
+                effect.style.setProperty("--cursor-y", `${y}px`);
+
+                effect.classList.add("is-active");
+
+            });
+
+        });
+
+        // Hide effect when mouse leaves section
+        section.addEventListener("pointerleave", () => {
+
+            cancelAnimationFrame(animationFrame);
+
+            effect.classList.remove("is-active");
+
+        });
+
+    });
+
+});
+

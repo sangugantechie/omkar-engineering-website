@@ -1547,3 +1547,462 @@ footer .brand-name small {
     box-shadow: 0 10px 25px rgba(233, 91, 69, 0.25);
 }
 
+
+/* =====================================
+   ABOUT SECTION - TYPOGRAPHY & ALIGNMENT
+===================================== */
+
+.about-section .two-column {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 78px);
+    align-items: center;
+}
+
+.about-section .section-image img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+}
+
+.about-section .section-copy {
+    max-width: 620px;
+    padding: 10px 0;
+}
+
+.about-section .section-copy .eyebrow {
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.about-section .section-copy h2 {
+    font-size: clamp(36px, 4vw, 50px);
+    line-height: 1.15;
+    letter-spacing: -1.7px;
+    margin-bottom: 22px;
+}
+
+.about-section .lead {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #34485d;
+    margin: 0 0 17px;
+}
+
+.about-section .muted {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #526477;
+    margin-bottom: 15px;
+}
+
+.about-section .team-button {
+    margin-top: 8px;
+    padding: 15px 24px;
+    font-size: 15px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .about-section .two-column {
+        grid-template-columns: 1fr;
+        gap: 38px;
+    }
+
+    .about-section .section-image img {
+        height: 360px;
+    }
+
+    .about-section .section-copy {
+        max-width: 100%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+    .about-section .section-copy h2 {
+        font-size: 34px;
+        line-height: 1.2;
+        letter-spacing: -1px;
+    }
+
+    .about-section .lead {
+        font-size: 17px;
+        line-height: 1.75;
+    }
+
+    .about-section .muted {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .about-section .section-image img {
+        height: 280px;
+    }
+
+    .about-section .section-copy .eyebrow {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================
+   OMKAR ABOUT SECTION - FINAL PREMIUM DESIGN
+========================================= */
+
+.about-section {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #FFFFFF;
+    padding: 85px 20px 300px;
+}
+
+/* Factory illustration background */
+.about-section::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: clamp(180px, 26vw, 350px);
+
+    background-image: url("../images/factory-line-art.png");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: min(100%, 1450px) auto;
+
+    opacity: 0.16;
+    pointer-events: none;
+}
+
+/* Main content container */
+.about-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+/* Centered content */
+.about-content {
+    width: 100%;
+    text-align: center;
+}
+
+/* About label - Brown */
+.about-eyebrow {
+    color: #A85B18;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin: 0 0 20px;
+}
+
+/* Main heading */
+.about-title {
+    color: #102944;
+    font-family: inherit;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1.3px;
+    margin: 0 0 24px;
+}
+
+/* Orange heading text */
+.about-title span {
+    display: block;
+    color: #E99A42;
+}
+
+/* Company introduction */
+.about-lead {
+    max-width: 920px;
+    margin: 0 auto 18px;
+    color: #243D56;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+/* Supporting descriptions */
+.about-description {
+    max-width: 900px;
+    margin: 0 auto 15px;
+    color: #526477;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Statistics layout */
+.about-section .about-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 950px;
+    margin: 30px auto 28px;
+}
+
+/* Plain statistic boxes */
+.about-section .about-highlight {
+    padding: 18px 12px;
+    background: #F0F5FA;
+    border: 1px solid #DCE6F1;
+    border-bottom: 3px solid #E99A42;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.about-section .about-highlight:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(16, 41, 68, 0.09);
+}
+
+/* Statistics numbers */
+.about-section .about-highlight h3 {
+    color: #102944;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 7px;
+}
+
+/* Statistics labels */
+.about-section .about-highlight p {
+    color: #526477;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Navy CTA button */
+.about-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 28px;
+
+    background: #102944;
+    color: #FFFFFF;
+
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+
+    border-radius: 7px;
+    box-shadow: 0 5px 14px rgba(16, 41, 68, 0.12);
+
+    transition: background 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.about-button:hover {
+    background: #1C4269;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(16, 41, 68, 0.18);
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .about-section {
+        padding: 70px 25px 250px;
+    }
+
+    .about-container {
+        max-width: 760px;
+    }
+
+    .about-section .about-highlights {
+        gap: 12px;
+    }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 550px) {
+
+    .about-section {
+        padding: 55px 18px 175px;
+    }
+
+    .about-section::after {
+        height: 160px;
+        background-size: auto 160px;
+    }
+
+    .about-eyebrow {
+        font-size: 12px;
+        margin-bottom: 16px;
+    }
+
+    .about-title {
+        font-size: 34px;
+        line-height: 1.2;
+        letter-spacing: -0.8px;
+        margin-bottom: 20px;
+    }
+
+    .about-lead {
+        font-size: 16px;
+        line-height: 1.75;
+    }
+
+    .about-description {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    .about-section .about-highlights {
+        gap: 8px;
+        margin: 24px auto;
+    }
+
+    .about-section .about-highlight {
+        padding: 13px 5px;
+        border-radius: 6px;
+    }
+
+    .about-section .about-highlight h3 {
+        font-size: 21px;
+    }
+
+    .about-section .about-highlight p {
+        font-size: 10px;
+    }
+
+    .about-button {
+        padding: 14px 22px;
+        font-size: 14px;
+    }
+
+}
+
+
+/* ABOUT SECTION - DESCRIPTION FONT UPDATE */
+
+.about-section .about-description {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+@media (max-width: 550px) {
+    .about-section .about-description {
+        font-size: 17px;
+    }
+}
+
+/* =========================================
+   OMKAR - INTERACTIVE ENGINEERING GRID
+   HOME + ABOUT SECTIONS
+========================================= */
+
+#home,
+#about {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Cursor effect layer */
+.cursor-grid-effect {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    background-size:
+        auto,
+        36px 36px,
+        36px 36px;
+
+    background-position: center;
+
+    mask-image: radial-gradient(
+        circle 210px at var(--cursor-x, 50%) var(--cursor-y, 50%),
+        black 0%,
+        transparent 100%
+    );
+
+    -webkit-mask-image: radial-gradient(
+        circle 210px at var(--cursor-x, 50%) var(--cursor-y, 50%),
+        black 0%,
+        transparent 100%
+    );
+}
+
+.cursor-grid-effect.is-active {
+    opacity: 1;
+}
+
+/* HOME - stronger technical grid */
+#home .cursor-grid-effect {
+    background-image:
+        radial-gradient(
+            circle 170px at var(--cursor-x, 50%) var(--cursor-y, 50%),
+          rgba(255, 145, 45, 0.25),
+            transparent 75%
+        ),
+        linear-gradient(
+            rgba(74, 153, 225, 0.29) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(74, 153, 225, 0.29) 1px,
+            transparent 1px
+        );
+
+    mix-blend-mode: screen;
+}
+
+/* ABOUT - softer elegant grid */
+#about .cursor-grid-effect {
+    background-image:
+        radial-gradient(
+            circle 170px at var(--cursor-x, 50%) var(--cursor-y, 50%),
+          rgba(235, 145, 65, 0.19),
+            transparent 75%
+        ),
+        linear-gradient(
+            rgba(80, 135, 190, 0.20) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(80, 135, 190, 0.20) 1px,
+            transparent 1px
+        );
+}
+
+/* Keep content above effect */
+#home .hero-content,
+#home .hero-note,
+#about > .about-container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Disable on touch devices */
+@media (hover: none), (pointer: coarse) {
+    .cursor-grid-effect {
+        display: none;
+    }
+}
+

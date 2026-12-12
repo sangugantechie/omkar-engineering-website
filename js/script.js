@@ -1077,14 +1077,14 @@ document.querySelectorAll('.partner-card').forEach((card) => {
 });
 
 
+
 /* =========================================
-   OMKAR - INTERACTIVE CURSOR GRID
+   OMKAR - INTERACTIVE CURSOR GRID + SPARKS
    HOME + ABOUT SECTIONS
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // Check pointer and accessibility preferences
     const finePointer = window.matchMedia(
         "(hover: hover) and (pointer: fine)"
     );
@@ -1095,18 +1095,112 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!finePointer.matches || reducedMotion.matches) return;
 
-    // Target only Home and About
     const sections = document.querySelectorAll("#home, #about");
 
     sections.forEach(section => {
 
         const effect = section.querySelector(".cursor-grid-effect");
-
         if (!effect) return;
 
-        let animationFrame = null;
+        // Create spark canvas
+        const canvas = document.createElement("canvas");
+        canvas.className = "cursor-sparks-canvas";
+        effect.appendChild(canvas);
 
-        // Track mouse movement
+        const ctx = canvas.getContext("2d");
+
+        let width = 0;
+        let height = 0;
+        let particles = [];
+        let sparkAnimationFrame = null;
+        let lastSparkTime = 0;
+
+        function resizeCanvas() {
+            const rect = section.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            width = rect.width;
+            height = rect.height;
+
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+
+        // Create welding sparks
+        function createSparks(x, y) {
+
+            const count = 4 + Math.floor(Math.random() * 4);
+
+            for (let i = 0; i < count; i++) {
+
+               // Sparks travel downward from the laser cutting tip
+                const angle = (Math.PI / 2) + (Math.random() - 0.5) * 1.1;
+                const speed = 0.8 + Math.random() * 2.2;
+
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 1,
+                    decay: 0.018 + Math.random() * 0.025,
+                    size: 2.5 + Math.random() * 2.5
+                });
+            }
+
+            if (!sparkAnimationFrame) {
+                animate();
+            }
+        }
+
+        // Animate sparks
+        function animate() {
+
+            ctx.clearRect(0, 0, width, height);
+
+            particles = particles.filter(p => p.life > 0);
+
+            particles.forEach(p => {
+
+                const oldX = p.x;
+                const oldY = p.y;
+
+                p.x += p.vx;
+                p.y += p.vy;
+
+                p.vy += 0.035;
+                p.vx *= 0.985;
+                p.life -= p.decay;
+
+                ctx.beginPath();
+                ctx.moveTo(oldX, oldY);
+                ctx.lineTo(p.x, p.y);
+
+            ctx.strokeStyle = `rgba(255, ${Math.floor(110 + 110 * p.life)}, ${Math.floor(15 + 35 * p.life)}, ${Math.min(1, p.life * 1.4)})`;
+
+            ctx.lineWidth = p.size * p.life;
+            ctx.shadowBlur = 22;
+            ctx.shadowColor = "rgba(255, 125, 20, 1)";
+
+            ctx.stroke();
+
+            });
+
+            ctx.shadowBlur = 0;
+
+           if (particles.length > 0) {
+             sparkAnimationFrame = requestAnimationFrame(animate);
+            } else {
+            sparkAnimationFrame = null;
+            }
+        }
+
+        // Track cursor
         section.addEventListener("pointermove", event => {
 
             const rect = section.getBoundingClientRect();
@@ -1114,29 +1208,120 @@ document.addEventListener("DOMContentLoaded", () => {
             const x = event.clientX - rect.left;
             const y = event.clientY - rect.top;
 
-            cancelAnimationFrame(animationFrame);
+            // Emit fire-coloured sparks only in Home
+            if (section.id === "home") {
+             const now = performance.now();
 
-            animationFrame = requestAnimationFrame(() => {
+             if (now - lastSparkTime > 45) {
+                createSparks(x, y + 35);
+                lastSparkTime = now;
+                }
+}
 
-                effect.style.setProperty("--cursor-x", `${x}px`);
-                effect.style.setProperty("--cursor-y", `${y}px`);
+            effect.style.setProperty("--cursor-x", `${x}px`);
+            effect.style.setProperty("--cursor-y", `${y}px`);
 
-                effect.classList.add("is-active");
+            effect.classList.add("is-active");
 
-            });
+           
 
         });
 
-        // Hide effect when mouse leaves section
+        // Hide spotlight when pointer leaves
         section.addEventListener("pointerleave", () => {
-
-            cancelAnimationFrame(animationFrame);
-
             effect.classList.remove("is-active");
-
         });
 
     });
 
 });
 
+
+
+/* =========================================
+   OMKAR - FOLLOWING CNC LASER NOZZLE
+   HOME + ABOUT SECTIONS
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const sections = document.querySelectorAll("#home");
+
+    sections.forEach(section => {
+
+        const nozzle = document.createElement("img");
+
+        nozzle.src = "images/laser-nozzle-cursor.png";
+        nozzle.alt = "";
+        nozzle.className = "laser-nozzle-cursor";
+        nozzle.setAttribute("aria-hidden", "true");
+
+        section.appendChild(nozzle);
+
+        let currentX = 0;
+        let currentY = 0;
+        let targetX = 0;
+        let targetY = 0;
+        let animationFrame = null;
+        let lastSparkTime = 0;
+
+        function animateNozzle() {
+
+            currentX += (targetX - currentX) * 0.99;
+            currentY += (targetY - currentY) * 0.99;
+
+            // Emit blue sparks from the moving nozzle tip
+            const now = performance.now();
+
+           // Keep nozzle animation independent of spark canvas
+            nozzle.style.left = `${currentX}px`;
+            nozzle.style.top = `${currentY}px`;
+
+            if (
+                Math.abs(targetX - currentX) > 0.5 ||
+                Math.abs(targetY - currentY) > 0.5
+            ) {
+                animationFrame = requestAnimationFrame(animateNozzle);
+            } else {
+                animationFrame = null;
+            }
+        }
+
+        section.addEventListener("pointermove", event => {
+
+            const rect = section.getBoundingClientRect();
+
+            targetX = event.clientX - rect.left;
+            targetY = event.clientY - rect.top;
+
+            
+            if (!nozzle.classList.contains("is-visible")) {
+                currentX = targetX;
+                currentY = targetY;
+
+                nozzle.style.left = `${currentX}px`;
+                nozzle.style.top = `${currentY}px`;
+
+                nozzle.classList.add("is-visible");
+            }
+
+            if (!animationFrame) {
+                animationFrame = requestAnimationFrame(animateNozzle);
+            }
+
+        });
+
+        section.addEventListener("pointerleave", () => {
+
+            nozzle.classList.remove("is-visible");
+
+            if (animationFrame) {
+                cancelAnimationFrame(animationFrame);
+                animationFrame = null;
+            }
+
+        });
+
+    });
+
+});

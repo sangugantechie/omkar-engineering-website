@@ -1,1 +1,17 @@
+
+# VS Code
 .vscode/
+
+# .NET build output
+**/bin/
+**/obj/
+
+# Local development settings
+**/appsettings.Development.json
+
+# User-specific files
+*.user
+*.suo
+
+# Sensitive local configuration
+secrets.json

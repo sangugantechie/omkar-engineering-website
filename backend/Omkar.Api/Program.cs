@@ -1,3 +1,4 @@
+
 using Omkar.Api.Endpoints;
 using Omkar.Api.Data;
 using Microsoft.EntityFrameworkCore;
@@ -49,6 +50,17 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 
+// CORS configuration for Careers website
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("CareersWebsite", policy =>
+    {
+        policy.WithOrigins("http://127.0.0.1:5501")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -59,6 +71,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseCors("CareersWebsite");
+
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -66,7 +80,10 @@ app.UseAuthorization();
 
 app.MapJobEndpoints();
 app.MapAdminEndpoints();
-app.MapAuthEndpoints();
+
+// Job application endpoints
+app.MapJobApplicationEndpoints();
+
 
 // Database connection check
 app.MapGet("/api/database-check", async (AppDbContext db) =>

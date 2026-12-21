@@ -1,6 +1,8 @@
 using Omkar.Api.Models;
-using Omkar.Api.Data;
 using Microsoft.EntityFrameworkCore;
+
+using Omkar.Api.Data;
+
 
 namespace Omkar.Api.Data;
 
@@ -11,4 +13,5 @@ public class AppDbContext : DbContext
     {
     }
      public DbSet<JobVacancy> JobVacancies { get; set; }
+     public DbSet<JobApplication> JobApplications { get; set; }
 }

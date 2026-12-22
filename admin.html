@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OMKAR Engineering & Fabrication staff administration portal.">
+    <title>Admin Portal | OMKAR Engineering & Fabrication</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page">
+
+    <!-- LOGIN -->
+    <main id="login-screen" class="login-screen">
+        <section class="login-card">
+            <a href="index.html" class="login-brand">
+                <img src="images/omkar_engineering_fabrication_logo_HD.png"
+                     alt="OMKAR Engineering & Fabrication">
+            </a>
+
+            <p class="eyebrow">STAFF ACCESS</p>
+            <h1>Admin Portal</h1>
+            <p class="muted">Sign in to manage careers and applications.</p>
+
+            <form id="login-form">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username"
+                       autocomplete="username" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                       autocomplete="current-password" required>
+
+                <p id="login-message" class="message" role="alert"></p>
+
+                <button type="submit" id="login-button" class="primary-button full-width">
+                    Sign In <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <p class="login-note">
+                <i class="fa-solid fa-lock"></i>
+                Authorized OMKAR staff only
+            </p>
+        </section>
+    </main>
+
+    <!-- ADMIN APPLICATION -->
+    <div id="admin-app" class="admin-layout" hidden>
+
+        <aside class="sidebar" id="sidebar">
+            <a href="index.html" class="sidebar-brand">
+                <img src="images/omkar_engineering_fabrication_logo_HD.png"
+                     alt="OMKAR logo">
+                <span>OMKAR<small>ADMIN PORTAL</small></span>
+            </a>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <button class="nav-item active" data-view="overview">
+                <i class="fa-solid fa-chart-pie"></i> Overview
+            </button>
+
+            <button class="nav-item" data-view="applications">
+                <i class="fa-solid fa-users"></i> Applications
+                <span class="nav-count" id="application-nav-count">0</span>
+            </button>
+
+            <button class="nav-item" data-view="vacancies">
+                <i class="fa-solid fa-briefcase"></i> Job Vacancies
+            </button>
+
+            <div class="sidebar-bottom">
+                <div class="staff-info">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <div>
+                        <strong id="admin-username">Administrator</strong>
+                        <small>Authorized staff</small>
+                    </div>
+                </div>
+
+                <button id="logout-button" class="logout-button">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <button id="sidebar-toggle" class="icon-button" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <span class="topbar-kicker">OMKAR ENGINEERING & FABRICATION</span>
+                    <strong>Administration</strong>
+                </div>
+                <span class="secure-label">
+                    <i class="fa-solid fa-shield-halved"></i> Secure session
+                </span>
+            </header>
+
+            <div id="global-message" class="global-message" role="status"></div>
+
+            <!-- OVERVIEW -->
+            <section class="view-section" id="view-overview">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">WORKSPACE SUMMARY</p>
+                        <h1>Dashboard Overview</h1>
+                        <p class="muted">Manage recruitment activities at OMKAR.</p>
+                    </div>
+                    <button class="secondary-button" id="refresh-overview">
+                        <i class="fa-solid fa-rotate"></i> Refresh
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+                        <span>Total Applications</span>
+                        <strong id="total-applications">—</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div>
+                        <span>Under Review</span>
+                        <strong id="review-applications">—</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon green"><i class="fa-solid fa-user-check"></i></div>
+                        <span>Shortlisted</span>
+                        <strong id="shortlisted-applications">—</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon purple"><i class="fa-solid fa-briefcase"></i></div>
+                        <span>Active Vacancies</span>
+                        <strong id="active-vacancies">—</strong>
+                    </article>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Recent Applications</h2>
+                            <p class="muted">Latest candidates who applied to OMKAR.</p>
+                        </div>
+                        <button class="text-button" data-view="applications">
+                            View all <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Candidate</th>
+                                    <th>Position</th>
+                                    <th>Applied On</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-applications-body">
+                                <tr><td colspan="4" class="empty-cell">Loading applications...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- APPLICATIONS -->
+            <section class="view-section" id="view-applications" hidden>
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">RECRUITMENT</p>
+                        <h1>Job Applications</h1>
+                        <p class="muted">Review candidates and manage their application status.</p>
+                    </div>
+                    <button class="secondary-button" id="refresh-applications">
+                        <i class="fa-solid fa-rotate"></i> Refresh
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <div class="filter-bar">
+                        <input type="search" id="application-search"
+                               placeholder="Search candidate, email or position...">
+                        <select id="status-filter" aria-label="Filter by status">
+                            <option value="">All statuses</option>
+                            <option>Submitted</option>
+                            <option>Reviewing</option>
+                            <option>Shortlisted</option>
+                            <option>Rejected</option>
+                            <option>Hired</option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Candidate</th>
+                                    <th>Position</th>
+                                    <th>Experience</th>
+                                    <th>Applied On</th>
+                                    <th>Status</th>
+                                    <th>Resume</th>
+                                </tr>
+                            </thead>
+                            <tbody id="applications-body">
+                                <tr><td colspan="6" class="empty-cell">Loading applications...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="candidate-details" class="panel details-panel" hidden>
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">CANDIDATE PROFILE</p>
+                            <h2 id="candidate-name">Candidate Details</h2>
+                        </div>
+                        <button class="icon-button" id="close-details" aria-label="Close details">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div id="candidate-info" class="candidate-info"></div>
+                </div>
+            </section>
+
+            <!-- VACANCIES -->
+            <section class="view-section" id="view-vacancies" hidden>
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">CAREERS MANAGEMENT</p>
+                        <h1>Job Vacancies</h1>
+                        <p class="muted">Create, update and deactivate job openings.</p>
+                    </div>
+                    <button class="primary-button" id="add-vacancy-button">
+                        <i class="fa-solid fa-plus"></i> Add Vacancy
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Position</th>
+                                    <th>Department</th>
+                                    <th>Location</th>
+                                    <th>Employment</th>
+                                    <th>Deadline</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vacancies-body">
+                                <tr><td colspan="6" class="empty-cell">Loading vacancies...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel vacancy-form-panel" id="vacancy-form-panel" hidden>
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">VACANCY DETAILS</p>
+                            <h2 id="vacancy-form-title">Add New Vacancy</h2>
+                        </div>
+                        <button class="icon-button" id="close-vacancy-form" aria-label="Close form">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <form id="vacancy-form" class="vacancy-form">
+                        <input type="hidden" id="vacancy-id">
+
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="job-title">Job Title *</label>
+                                <input id="job-title" required maxlength="150">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="job-department">Department *</label>
+                                <input id="job-department" required maxlength="100">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="job-location">Location *</label>
+                                <input id="job-location" required maxlength="150">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="job-type">Employment Type *</label>
+                                <select id="job-type" required>
+                                    <option>Full-time</option>
+                                    <option>Part-time</option>
+                                    <option>Contract</option>
+                                    <option>Internship</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="job-deadline">Application Deadline</label>
+                                <input type="date" id="job-deadline">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="job-active">Visibility</label>
+                                <select id="job-active">
+                                    <option value="true">Active - Visible publicly</option>
+                                    <option value="false">Inactive - Hidden publicly</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field full-span">
+                                <label for="job-description">Job Description *</label>
+                                <textarea id="job-description" rows="5" required maxlength="5000"></textarea>
+                            </div>
+
+                            <div class="form-field full-span">
+                                <label for="job-requirements">Requirements</label>
+                                <textarea id="job-requirements" rows="4" maxlength="3000"></textarea>
+                            </div>
+                        </div>
+
+                        <p id="vacancy-message" class="message" role="status"></p>
+
+                        <div class="form-actions">
+                            <button type="button" class="secondary-button" id="cancel-vacancy">
+                                Cancel
+                            </button>
+                            <button type="submit" class="primary-button" id="save-vacancy">
+                                Save Vacancy
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <footer class="admin-footer">
+                © <span id="current-year"></span> OMKAR Engineering & Fabrication.
+                Internal administration portal.
+            </footer>
+        </main>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

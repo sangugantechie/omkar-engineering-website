@@ -1,12 +1,25 @@
 
 document.addEventListener("DOMContentLoaded", () => {
     const API_URL = "http://localhost:5157/api/jobs";
+    const APPLICATION_URL = "http://localhost:5157/api/applications";
 
     const jobsContainer = document.getElementById("jobs-container");
     const jobsLoading = document.getElementById("jobs-loading");
     const jobsEmpty = document.getElementById("jobs-empty");
     const jobsError = document.getElementById("jobs-error");
     const retryButton = document.getElementById("retry-jobs");
+
+    // Application form elements
+    const applicationSection = document.getElementById("application-section");
+    const applicationForm = document.getElementById("job-application-form");
+    let isSubmitting = false;
+    let applicationSubmitted = false;
+    const jobVacancyId = document.getElementById("job-vacancy-id");
+    const selectedJobTitle = document.getElementById("selected-job-title");
+    const applicationMessage = document.getElementById("application-message");
+    const submitButton = document.getElementById("submit-application");
+    const cancelButton = document.getElementById("cancel-application");
+    const resumeInput = document.getElementById("applicant-resume");
 
     async function loadJobs() {
         jobsContainer.innerHTML = "";
@@ -38,7 +51,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (error) {
             console.error("Unable to load vacancies:", error);
-
             jobsLoading.hidden = true;
             jobsError.hidden = false;
         }
@@ -71,18 +83,139 @@ document.addEventListener("DOMContentLoaded", () => {
         const description = document.createElement("p");
         description.textContent = job.description;
 
-        const applyButton = document.createElement("a");
-        applyButton.className = "job-apply-button";
-        applyButton.href =
-            `mailto:careers@omkarengineering.com?subject=${encodeURIComponent(
-                "Job Application - " + job.jobTitle
-            )}`;
+        const deadline = document.createElement("span");
+        deadline.className = "job-deadline";
 
+        if (job.applicationDeadline) {
+        deadline.textContent = "Apply before: " + new Date(job.applicationDeadline).toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+        });
+        } else {
+        deadline.textContent = "Open until filled";
+        }
+
+        const applyButton = document.createElement("button");
+        applyButton.type = "button";
+        applyButton.className = "job-apply-button";
         applyButton.textContent = "Apply Now →";
 
-        card.append(title, type, meta, description, applyButton);
+        applyButton.addEventListener("click", () => {
+            openApplicationForm(job);
+        });
+
+       card.append(title, type, meta, description, deadline, applyButton);
 
         return card;
+    }
+
+    function openApplicationForm(job) {
+        applicationForm.reset();
+
+        jobVacancyId.value = job.id;
+        selectedJobTitle.textContent = job.jobTitle;
+
+        isSubmitting = false;
+        applicationSubmitted = false;
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Application →";
+
+        applicationMessage.textContent = "";
+        applicationMessage.style.color = "";
+
+        applicationSection.hidden = false;
+        applicationSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+    cancelButton?.addEventListener("click", () => {
+        applicationSection.hidden = true;
+        applicationForm.reset();
+        applicationMessage.textContent = "";
+    });
+
+   
+applicationForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (isSubmitting || applicationSubmitted) return;
+
+    const resume = resumeInput.files[0];
+
+    if (!resume) {
+        showMessage("Please upload your resume.", "red");
+        return;
+    }
+
+    const allowedExtensions = [".pdf", ".doc", ".docx"];
+    const extension = resume.name
+        .substring(resume.name.lastIndexOf("."))
+        .toLowerCase();
+
+    if (!allowedExtensions.includes(extension)) {
+        showMessage("Please upload a PDF, DOC or DOCX file.", "red");
+        return;
+    }
+
+    if (resume.size > 5 * 1024 * 1024) {
+        showMessage("Resume size must not exceed 5 MB.", "red");
+        return;
+    }
+
+    const formData = new FormData(applicationForm);
+
+    isSubmitting = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    try {
+        const response = await fetch(APPLICATION_URL, {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.message || "Application submission failed."
+            );
+        }
+
+        applicationSubmitted = true;
+
+        showMessage(
+            "Your application was submitted successfully! Thank you for applying to OMKAR Engineering & Fabrication.",
+            "green"
+        );
+
+        applicationSection.hidden = false;
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Application Submitted ✓";
+
+    } catch (error) {
+        console.error("Application submission error:", error);
+        showMessage(error.message, "red");
+
+    } finally {
+        isSubmitting = false;
+
+        if (!applicationSubmitted) {
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Application →";
+        }
+    }
+});
+
+
+    function showMessage(message, color) {
+        applicationMessage.textContent = message;
+        applicationMessage.style.color = color;
     }
 
     retryButton?.addEventListener("click", loadJobs);

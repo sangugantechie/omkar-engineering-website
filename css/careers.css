@@ -732,3 +732,102 @@
         height: 42px;
     }
 }
+
+
+/* ---------- JOB APPLICATION FORM ---------- */
+
+.application-section {
+    background: #ffffff;
+}
+
+.application-form {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px;
+    background: #f4f7fb;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.application-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: #071b35;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d5deea;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #263445;
+    font: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid #1684d8;
+    border-color: #1684d8;
+}
+
+.application-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.application-actions button {
+    padding: 13px 22px;
+    cursor: pointer;
+}
+
+#application-message {
+    margin-top: 18px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .application-form {
+        padding: 22px 16px;
+    }
+
+    .application-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width {
+        grid-column: auto;
+    }
+
+    .application-actions {
+        flex-direction: column;
+    }
+}
+
+.job-deadline {
+    display: block;
+    margin: 12px 0;
+    color: #287a58;
+    font-size: 14px;
+    font-weight: 600;
+}

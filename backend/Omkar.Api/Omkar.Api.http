@@ -4,3 +4,222 @@ GET {{Omkar.Api_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+### Get all job vacancies
+GET {{Omkar.Api_HostAddress}}/api/jobs
+Accept: application/json
+
+###
+
+### Create a new job vacancy
+POST {{Omkar.Api_HostAddress}}/api/jobs
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoib21rYXJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluIiwiZXhwIjoxNzk3ODQzNDY4LCJpc3MiOiJPbWthci5BcGkiLCJhdWQiOiJPbWthci5BZG1pbiJ9.GlTBxwoOHJYtmRgiMLj4mfHjGAVUW2GRKW1S3R051TU
+
+{
+  "jobTitle": "Junior Mechanical Engineer",
+  "department": "Production",
+  "location": "Coimbatore",
+  "employmentType": "Full-time",
+  "description": "Responsible for supporting production and fabrication activities.",
+  "requirements": "Diploma or BE in Mechanical Engineering",
+  "applicationDeadline": "2026-12-27T23:59:59Z",
+  "isActive": true
+}
+
+###
+
+### Get job vacancy by ID
+GET {{Omkar.Api_HostAddress}}/api/jobs/2
+Accept: application/json
+###
+
+### Test invalid job ID
+GET {{Omkar.Api_HostAddress}}/api/jobs/9999
+Accept: application/json
+
+### Update an existing job vacancy
+PUT {{Omkar.Api_HostAddress}}/api/jobs/13
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoib21rYXJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluIiwiZXhwIjoxNzk3ODQ2NjU0LCJpc3MiOiJPbWthci5BcGkiLCJhdWQiOiJPbWthci5BZG1pbiJ9.4KDkBxh6W1OcCP_dz0ctU6rRJrcTknUuBJGYmA9oqV8
+
+{
+    "jobTitle": "Junior Mechanical Engineer",
+    "department": "Production",
+    "location": "Bengaluru",
+    "employmentType": "Full-time",
+    "description": "Responsible for supporting production and fabrication activities.",
+    "requirements": "Diploma or BE in Mechanical Engineering",
+    "applicationDeadline": "2026-12-27T23:59:59Z",
+    "isActive": true
+}
+
+###
+
+### test
+DELETE {{Omkar.Api_HostAddress}}/api/jobs/13
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoib21rYXJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluIiwiZXhwIjoxNzk3ODQ2NjU0LCJpc3MiOiJPbWthci5BcGkiLCJhdWQiOiJPbWthci5BZG1pbiJ9.4KDkBxh6W1OcCP_dz0ctU6rRJrcTknUuBJGYmA9oqV8
+
+
+
+
+
+
+### Deactivate a job vacancy
+DELETE {{Omkar.Api_HostAddress}}/api/jobs/1
+Accept: application/json
+
+###
+
+### Admin Login
+POST {{Omkar.Api_HostAddress}}/api/admin/login
+Content-Type: application/json
+
+{
+    "username": "omkaradmin",
+    "password": "omkar@999"
+}
+
+###
+
+### Test Admin Authorization
+
+GET {{Omkar.Api_HostAddress}}/api/admin/secure-test
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoib21rYXJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluIiwiZXhwIjoxNzk3NTAxMDg3LCJpc3MiOiJPbWthci5BcGkiLCJhdWQiOiJPbWthci5BZG1pbiJ9.-bcb2mOP4-ZldJOV4wQsUjtE2fj0Wz57J6Xsq5BGgGQ
+Accept: application/json
+
+###
+
+### Test admin authorization - No token
+GET {{Omkar.Api_HostAddress}}/api/admin/secure-test
+
+###
+
+### Test admin authorization - With JWT
+GET {{Omkar.Api_HostAddress}}/api/admin/secure-test
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoib21rYXJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluIiwiZXhwIjoxNzk3NDk3OTU0LCJpc3MiOiJPbWthci5BcGkiLCJhdWQiOiJPbWthci5BZG1pbiJ9.gL8Zh3wJRp3meun5pNg_aOyBlagLLBBiZjLLgKUFvgY
+
+
+###
+### Test: Create vacancy without authentication
+
+POST {{Omkar.Api_HostAddress}}/api/jobs
+Content-Type: application/json
+
+{
+  "jobTitle": "Production Engineer",
+  "department": "Production",
+  "location": "Bengaluru",
+  "employmentType": "Full-time",
+  "description": "Manage production and fabrication operations.",
+  "requirements": "BE in Mechanical Engineering",
+  "isActive": true
+}
+
+
+###
+### Test: Create vacancy as Admin
+
+POST {{Omkar.Api_HostAddress}}/api/jobs
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoib21rYXJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluIiwiZXhwIjoxNzk3NTA1MzA5LCJpc3MiOiJPbWthci5BcGkiLCJhdWQiOiJPbWthci5BZG1pbiJ9.8GlZlWKd_04MXI2ahtnWddIkoznS8XK9deVEPEXWT2Y
+
+{
+  "jobTitle": "Production Engineer",
+  "department": "Production",
+  "location": "Bengaluru",
+  "employmentType": "Full-time",
+  "description": "Manage production and fabrication operations.",
+  "requirements": "BE in Mechanical Engineering",
+  "isActive": true
+}
+
+###
+### Get all active job vacancies
+
+GET {{Omkar.Api_HostAddress}}/api/jobs
+Accept: application/json
+
+###
+### Update a job vacancy
+
+PUT {{Omkar.Api_HostAddress}}/api/jobs/3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoib21rYXJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluIiwiZXhwIjoxNzk3NTA1NDcxLCJpc3MiOiJPbWthci5BcGkiLCJhdWQiOiJPbWthci5BZG1pbiJ9.0szJGTgr9P4t1N8wmN6SwBME6NxOKJ2688Z_7avEqc8
+Content-Type: application/json
+
+{
+  "jobTitle": "Senior Production Engineer",
+  "department": "Production",
+  "location": "Bengaluru",
+  "employmentType": "Full-time",
+  "description": "Manage and supervise production and fabrication operations.",
+  "requirements": "BE in Mechanical Engineering with 3 years experience",
+  "isActive": true
+}
+
+###
+### Deactivate a job vacancy
+
+DELETE {{Omkar.Api_HostAddress}}/api/jobs/3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoib21rYXJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluIiwiZXhwIjoxNzk3NTExMTQ2LCJpc3MiOiJPbWthci5BcGkiLCJhdWQiOiJPbWthci5BZG1pbiJ9.1IKwjSe2Opw1Qnf1l8W6_2MdK9lkApKqd_vQsZZShgE
+
+### Update an existing job vacancy
+PUT {{Omkar.Api_HostAddress}}/api/jobs/2
+Content-Type: application/json
+### Authorization:  Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoib21rYXJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluIiwiZXhwIjoxNzk3ODQwNDMwLCJpc3MiOiJPbWthci5BcGkiLCJhdWQiOiJPbWthci5BZG1pbiJ9.ERJ617xMwRwzdY0c7zvU0K5iU6ygAyGKFqiPNtiMAGE
+
+{
+    "jobTitle": "Senior Mechanical Engineer",
+    "department": "Production",
+    "location": "Bengaluru",
+    "employmentType": "Full-time",
+    "description": "Manage and supervise production operations.",
+    "requirements": "BE in Mechanical Engineering with 3 years experience",
+    "applicationDeadline": null,
+    "isActive": true
+}
+
+### Deactivate a job vacancy
+DELETE {{Omkar.Api_HostAddress}}/api/jobs/6
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoib21rYXJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluIiwiZXhwIjoxNzk3NTExNDcwLCJpc3MiOiJPbWthci5BcGkiLCJhdWQiOiJPbWthci5BZG1pbiJ9.IpM4c3QQgBryYJyOL-05R-W-pi1QtrGnzhXUTZn5mNg
+Accept: application/json
+
+### Get all active job vacancies
+GET {{Omkar.Api_HostAddress}}/api/jobs
+Accept: application/json
+
+### Update an existing job vacancy
+PUT {{Omkar.Api_HostAddress}}/api/jobs/3
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoib21rYXJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluIiwiZXhwIjoxNzk3NTA2NjM1LCJpc3MiOiJPbWthci5BcGkiLCJhdWQiOiJPbWthci5BZG1pbiJ9.HftnS9mg3d-4y4oPtUSft2TUnV8uXgF5iK6I8Nuh4MM
+
+{
+  "jobTitle": "Senior Production Engineer",
+  "department": "Production",
+  "location": "Bengaluru",
+  "employmentType": "Full-time",
+  "description": "Manage and supervise production operations.",
+  "requirements": "BE in Mechanical Engineering with 3 years experience",
+  "applicationDeadline": null,
+  "isActive": true
+}
+
+### Get a single active job vacancy by ID
+GET {{Omkar.Api_HostAddress}}/api/jobs/3
+Accept: application/json
+
+### Update job vacancy
+PUT {{Omkar.Api_HostAddress}}/api/jobs/6
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoib21rYXJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluIiwiZXhwIjoxNzk3NTEwODA2LCJpc3MiOiJPbWthci5BcGkiLCJhdWQiOiJPbWthci5BZG1pbiJ9._LOWSwf0qwCe8MTjSxAsiAkX2HDQltvRhULNJ27w2uQ
+
+{
+    "jobTitle": "Mechanical Design Engineer",
+    "department": "Engineering",
+    "location": "Coimbatore",
+    "employmentType": "Full-time",
+    "description": "Responsible for mechanical design, drawings and engineering support.",
+    "requirements": "BE in Mechanical Engineering with design knowledge.",
+    "applicationDeadline": null,
+    "isActive": true
+}

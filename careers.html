@@ -296,6 +296,95 @@
         </section>
 
 
+<!-- ================= JOB APPLICATION FORM ================= -->
+
+<section class="section application-section" id="application-section" hidden>
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">TAKE THE NEXT STEP</p>
+                <h2>Apply for <span id="selected-job-title">Position</span></h2>
+            </div>
+        </div>
+
+        <form id="job-application-form" class="application-form"
+              enctype="multipart/form-data">
+
+            <input type="hidden" id="job-vacancy-id" name="JobVacancyId">
+
+            <div class="application-fields">
+
+                <div class="form-group">
+                    <label for="applicant-name">Full Name *</label>
+                    <input type="text" id="applicant-name"
+                           name="FullName" required maxlength="120">
+                </div>
+
+                <div class="form-group">
+                    <label for="applicant-email">Email Address *</label>
+                    <input type="email" id="applicant-email"
+                           name="Email" required maxlength="150">
+                </div>
+
+                <div class="form-group">
+                    <label for="applicant-phone">Phone Number *</label>
+                    <input type="tel" id="applicant-phone"
+                           name="Phone" required maxlength="20">
+                </div>
+
+                <div class="form-group">
+                    <label for="applicant-location">Current Location *</label>
+                    <input type="text" id="applicant-location"
+                           name="CurrentLocation" required maxlength="150">
+                </div>
+
+                <div class="form-group">
+                    <label for="applicant-experience">Experience *</label>
+                    <select id="applicant-experience" name="Experience" required>
+                        <option value="">Select experience</option>
+                        <option value="Fresher">Fresher</option>
+                        <option value="0-1 Years">0–1 Years</option>
+                        <option value="1-3 Years">1–3 Years</option>
+                        <option value="3-5 Years">3–5 Years</option>
+                        <option value="5+ Years">5+ Years</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="applicant-cover-letter">Cover Letter</label>
+                    <textarea id="applicant-cover-letter"
+                              name="CoverLetter"
+                              rows="5" maxlength="2000"
+                              placeholder="Tell us briefly about yourself..."></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="applicant-resume">Upload Resume * (PDF, DOC, DOCX — Max 5 MB)</label>
+                    <input type="file" id="applicant-resume"
+                           name="Resume" accept=".pdf,.doc,.docx" required>
+                </div>
+
+            </div>
+
+            <p id="application-message" role="status" aria-live="polite"></p>
+
+            <div class="application-actions">
+                <button type="submit" id="submit-application" class="button button-primary">
+                    Submit Application →
+                </button>
+
+                <button type="button" id="cancel-application" class="button">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</section>
+
+
         <!-- ================= WORK ENVIRONMENT ================= -->
 
         <section class="section careers-workplace">

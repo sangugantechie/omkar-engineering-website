@@ -831,3 +831,7 @@
     font-size: 14px;
     font-weight: 600;
 }
+
+#new-application[hidden] {
+    display: none !important;
+}

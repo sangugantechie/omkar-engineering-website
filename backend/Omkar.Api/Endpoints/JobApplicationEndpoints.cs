@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Omkar.Api.Data;
 using Omkar.Api.DTOs;
 using Omkar.Api.Models;
+using Omkar.Api.Services;
 
 namespace Omkar.Api.Endpoints;
 
@@ -42,11 +43,15 @@ public static class JobApplicationEndpoints
     {
         // PUBLIC: Submit a job application
         app.MapPost("/api/applications", async (
-            [FromForm] CreateJobApplicationDto request,
-            AppDbContext db,
-            IWebHostEnvironment environment) =>
+         [FromForm] CreateJobApplicationDto request,
+         AppDbContext db,
+         IWebHostEnvironment environment,
+         EmailService emailService,
+        ILoggerFactory loggerFactory) =>
         {
-            var errors = ValidateApplication(request);
+          var logger = loggerFactory.CreateLogger("JobApplicationEndpoints");
+
+          var errors = ValidateApplication(request);
 
             if (errors.Count > 0)
                 return Results.ValidationProblem(errors);
@@ -130,7 +135,47 @@ public static class JobApplicationEndpoints
 
                 db.JobApplications.Add(application);
                 await db.SaveChangesAsync();
+                
+            try
+            {
+                var emailSubject = $"New Job Application - {vacancy.JobTitle}";
 
+                var emailBody = $"""
+                A new job application has been received.
+
+                Application ID: {application.Id}
+                Job Position: {vacancy.JobTitle}
+
+                Candidate Details:
+                Name: {application.FullName}
+                Email: {application.Email}
+                Phone: {application.Phone}
+                Location: {application.CurrentLocation}
+                Experience: {application.Experience}
+
+                Cover Letter:
+                {application.CoverLetter ?? "Not provided"}
+
+                Applied At: {application.AppliedAt:dd-MMM-yyyy HH:mm} UTC
+
+                Please log in to the OMKAR Admin Panel to review the application and download the resume. 
+                """;
+
+                await emailService.SendNotificationAsync(
+                emailSubject,
+                emailBody
+                );
+            }
+            catch (Exception emailException)
+            {
+                logger.LogError(
+                emailException,
+                "Application {ApplicationId} was saved, but HR email notification failed.",
+                application.Id
+                );
+            }
+
+            
                 return Results.Created(
                     $"/api/applications/{application.Id}",
                     new

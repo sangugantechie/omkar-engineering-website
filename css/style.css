@@ -2122,3 +2122,208 @@ footer .brand-name small {
     z-index: 2;
 }
 
+
+
+/* =====================================
+   OMKAR FLOATING CONTACT ASSISTANT
+===================================== */
+
+.contact-assistant {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 9999;
+    font-family: inherit;
+}
+
+/* Contact Options Panel */
+
+.contact-panel {
+    position: absolute;
+    right: 0;
+    bottom: 78px;
+    width: 300px;
+    padding: 18px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.20);
+    border: 1px solid #e5eaf0;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.3s ease;
+}
+
+.contact-panel.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Panel Header */
+
+.contact-panel-header {
+    margin-bottom: 16px;
+}
+
+.contact-panel-header h3 {
+    color: #123C68;
+    font-size: 19px;
+    margin: 0 0 6px;
+}
+
+.contact-panel-header p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Contact Options */
+
+.contact-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px;
+    margin-top: 10px;
+    border-radius: 11px;
+    text-decoration: none;
+    background: #f8fafc;
+    border: 1px solid #e8edf3;
+    transition: all 0.3s ease;
+}
+
+.contact-option i {
+    font-size: 25px;
+    width: 30px;
+    text-align: center;
+}
+
+.contact-option span {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.contact-option strong {
+    color: #123C68;
+    font-size: 14px;
+}
+
+.contact-option small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Individual Glow Effects */
+
+.whatsapp-option:hover {
+    border-color: #25D366;
+    box-shadow: 0 0 12px rgba(37, 211, 102, 0.45);
+    background: #f0fff5;
+    transform: translateX(-4px);
+}
+
+.whatsapp-option i {
+    color: #25D366;
+}
+
+.email-option:hover {
+    border-color: #2563eb;
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.4);
+    background: #f1f6ff;
+    transform: translateX(-4px);
+}
+
+.email-option i {
+    color: #2563eb;
+}
+
+.enquiry-option:hover {
+    border-color: #e69a32;
+    box-shadow: 0 0 12px rgba(230, 154, 50, 0.45);
+    background: #fff9ef;
+    transform: translateX(-4px);
+}
+
+.enquiry-option i {
+    color: #e69a32;
+}
+
+/* Main Floating Toggle */
+
+.contact-toggle {
+    width: 62px;
+    height: 62px;
+    min-width: 62px;
+    min-height: 62px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #123C68;
+    color: #ffffff;
+    font-size: 27px;
+    cursor: pointer;
+    pointer-events: auto;
+    position: relative;
+    z-index: 10000;
+    box-shadow: 0 0 15px rgba(18, 60, 104, 0.45);
+    transition: all 0.3s ease;
+    animation: contactPulse 2s infinite;
+}
+
+.contact-toggle i {
+    pointer-events: none;
+}
+
+.contact-toggle:hover {
+    background: #1c568e;
+    transform: scale(1.08);
+}
+
+/* Toggle Glow Animation */
+
+@keyframes contactPulse {
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(18, 60, 104, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 22px rgba(18, 60, 104, 0.75);
+    }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+    .contact-assistant {
+        right: 18px;
+        bottom: 18px;
+    }
+
+    .contact-panel {
+        width: min(300px, calc(100vw - 36px));
+    }
+
+    .contact-toggle {
+        width: 56px;
+        height: 56px;
+        font-size: 24px;
+    }
+}
+
+/* Accessibility: Reduce animation */
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-toggle {
+        animation: none;
+    }
+
+    .contact-option,
+    .contact-panel {
+        transition: none;
+    }
+}

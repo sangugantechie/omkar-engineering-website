@@ -1325,3 +1325,48 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+
+// =====================================
+// OMKAR FLOATING CONTACT ASSISTANT
+// =====================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const contactToggle = document.getElementById("contact-toggle");
+    const contactPanel = document.getElementById("contact-panel");
+
+    if (!contactToggle || !contactPanel) return;
+
+    contactToggle.addEventListener("click", function () {
+
+        const isOpen = contactPanel.classList.toggle("active");
+
+        contactToggle.setAttribute("aria-expanded", isOpen);
+        contactToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close contact options" : "Open contact options"
+        );
+
+        contactToggle.innerHTML = isOpen
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-comments"></i>';
+    });
+
+    // Close panel when clicking outside
+    document.addEventListener("click", function (event) {
+
+        if (!event.target.closest(".contact-assistant")) {
+
+            contactPanel.classList.remove("active");
+
+            contactToggle.setAttribute("aria-expanded", "false");
+            contactToggle.setAttribute("aria-label", "Open contact options");
+
+            contactToggle.innerHTML =
+                '<i class="fa-solid fa-comments"></i>';
+        }
+
+    });
+
+});

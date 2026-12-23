@@ -1,4 +1,4 @@
-
+using Omkar.Api.Services;
 using Omkar.Api.Endpoints;
 using Omkar.Api.Data;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +7,9 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Email notification service
+builder.Services.AddScoped<EmailService>();
 
 // OpenAPI
 builder.Services.AddOpenApi();
@@ -129,6 +132,33 @@ app.MapGet("/weatherforecast", () =>
     return forecast;
 })
 .WithName("GetWeatherForecast");
+
+
+
+// TEMPORARY: Test Gmail email delivery
+app.MapGet("/api/test-email", async (EmailService emailService) =>
+{
+    try
+    {
+        await emailService.SendNotificationAsync(
+            "OMKAR API - Email Test",
+            "Congratulations! Your OMKAR Engineering API email notification service is working successfully."
+        );
+
+        return Results.Ok(new
+        {
+            status = "Success",
+            message = "Test email sent successfully!"
+        });
+    }
+    catch (Exception ex)
+    {
+        return Results.Problem(
+            title: "Email delivery failed",
+            detail: ex.Message
+        );
+    }
+});
 
 app.Run();
 

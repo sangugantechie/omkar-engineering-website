@@ -18,8 +18,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const selectedJobTitle = document.getElementById("selected-job-title");
     const applicationMessage = document.getElementById("application-message");
     const submitButton = document.getElementById("submit-application");
-    const cancelButton = document.getElementById("cancel-application");
+    const clearButton = document.getElementById("clear-application");
     const resumeInput = document.getElementById("applicant-resume");
+
+    const newApplicationButton = document.getElementById("new-application");
+    let currentJobId = null;
 
     async function loadJobs() {
         jobsContainer.innerHTML = "";
@@ -113,6 +116,9 @@ document.addEventListener("DOMContentLoaded", () => {
     function openApplicationForm(job) {
         applicationForm.reset();
 
+        currentJobId = job.id;
+        newApplicationButton.hidden = true;
+
         jobVacancyId.value = job.id;
         selectedJobTitle.textContent = job.jobTitle;
 
@@ -132,14 +138,45 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    cancelButton?.addEventListener("click", () => {
-        applicationSection.hidden = true;
-        applicationForm.reset();
+    clearButton?.addEventListener("click", () => {
+    if (isSubmitting) return;
+
+    applicationForm.reset();
+    
+
+    // Clear validation or error messages,
+    // but preserve the successful submission message.
+    if (!applicationSubmitted) {
         applicationMessage.textContent = "";
+        applicationMessage.style.color = "";
+    }
     });
 
+    newApplicationButton?.addEventListener("click", () => {
+
+    applicationForm.reset();
+
+    // Restore selected job
+    jobVacancyId.value = currentJobId;
+
+    // Reset submission state
+    isSubmitting = false;
+    applicationSubmitted = false;
+
+    // Clear success message
+    applicationMessage.textContent = "";
+    applicationMessage.style.color = "";
+
+    // Enable submit button
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Application →";
+
+    // Hide New Application button
+    newApplicationButton.hidden = true;
+
+    });
    
-applicationForm.addEventListener("submit", async (event) => {
+    applicationForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     if (isSubmitting || applicationSubmitted) return;
@@ -186,17 +223,22 @@ applicationForm.addEventListener("submit", async (event) => {
             );
         }
 
-        applicationSubmitted = true;
+       applicationSubmitted = true;
 
+       // Clear all form fields, including the uploaded resume
+       applicationForm.reset();
+
+       // Keep the success message visible
         showMessage(
-            "Your application was submitted successfully! Thank you for applying to OMKAR Engineering & Fabrication.",
-            "green"
-        );
+        "Your application was submitted successfully! Thank you for applying to OMKAR Engineering & Fabrication.",
+        "green"
+         );
 
         applicationSection.hidden = false;
 
         submitButton.disabled = true;
         submitButton.textContent = "Application Submitted ✓";
+        newApplicationButton.hidden = false;
 
     } catch (error) {
         console.error("Application submission error:", error);

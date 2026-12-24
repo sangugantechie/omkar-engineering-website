@@ -24,40 +24,46 @@ document.addEventListener("DOMContentLoaded", () => {
     const newApplicationButton = document.getElementById("new-application");
     let currentJobId = null;
 
-    async function loadJobs() {
-        jobsContainer.innerHTML = "";
-        jobsLoading.hidden = false;
-        jobsEmpty.hidden = true;
-        jobsError.hidden = true;
+   
+async function loadJobs() {
+    jobsContainer.innerHTML = "";
+    jobsLoading.hidden = false;
+    jobsEmpty.hidden = true;
+    jobsError.hidden = true;
 
-        try {
-            const response = await fetch(API_URL);
+    try {
+        const response = await fetch(API_URL);
 
-            if (!response.ok) {
-                throw new Error(`API error: ${response.status}`);
-            }
-
-            const jobs = await response.json();
-
-            jobsLoading.hidden = true;
-
-            if (!Array.isArray(jobs) || jobs.length === 0) {
-                jobsEmpty.hidden = false;
-                return;
-            }
-
-            jobsContainer.innerHTML = "";
-
-            jobs.forEach(job => {
-                jobsContainer.appendChild(createJobCard(job));
-            });
-
-        } catch (error) {
-            console.error("Unable to load vacancies:", error);
-            jobsLoading.hidden = true;
-            jobsError.hidden = false;
+        if (!response.ok) {
+            throw new Error(`API error: ${response.status}`);
         }
+
+        const jobs = await response.json();
+
+        jobsLoading.hidden = true;
+
+        // No job openings available
+        if (!Array.isArray(jobs) || jobs.length === 0) {
+            jobsEmpty.textContent = "No job openings available right now.";
+            jobsEmpty.hidden = false;
+            return;
+        }
+
+        // Display available job openings
+        jobs.forEach(job => {
+            jobsContainer.appendChild(createJobCard(job));
+        });
+
+    } catch (error) {
+        console.error("Unable to load vacancies:", error);
+
+        jobsLoading.hidden = true;
+        jobsEmpty.hidden = true;
+        jobsError.textContent =
+            "Unable to load job openings. Please try again later.";
+        jobsError.hidden = false;
     }
+}
 
     function createJobCard(job) {
         const card = document.createElement("article");

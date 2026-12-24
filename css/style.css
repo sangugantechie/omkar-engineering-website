@@ -46,7 +46,7 @@ img { display: block; max-width: 100%; }
 .menu-toggle { display: none; border: 0; background: none; font-size: 26px; color: var(--navy); cursor: pointer; }
 
 .hero {
-    min-height: 620px;
+    min-height: calc(100vh - 60px);
     display: flex;
     align-items: center;
     position: relative;
@@ -59,7 +59,7 @@ img { display: block; max-width: 100%; }
             rgba(5, 15, 28, 0.68) 48%,
             rgba(5, 15, 28, 0.30) 100%
         ),
-        url("../images/laser-cut-metal-bg.png") center/cover no-repeat;
+        url("../images/omkar-steel-plate-hd.png") center/cover no-repeat;
 }
 
 .hero-content { position: relative; z-index: 1; padding-top: 38px; padding-bottom: 65px; }
@@ -173,7 +173,7 @@ display: flex; align-items: center; gap: 12px; }
 }
   .main-nav .nav-cta { text-align: center; padding: 12px; }
   .menu-toggle { display: block; }
-  .hero { min-height: 590px; background-position: 60% center; }
+  .hero { min-height: calc(100vh - 60px); background-position: 60% center; }
   .hero h1 { letter-spacing: -1.5px; }
   .trust-inner { padding-top: 20px; padding-bottom: 20px; flex-wrap: wrap; justify-content: flex-start; }
   .trust-inner p { width: 100%; }
@@ -196,7 +196,7 @@ display: flex; align-items: center; gap: 12px; }
   .brand-mark { width: 39px; height: 39px; }
   .brand-name { font-size: 13px; }
   .brand-name small { font-size: 7px; }
-  .hero { min-height: 570px; }
+  .hero { min-height: calc(100vh - 72px); }
   .hero h1 { font-size: 41px; }
   .hero-copy { font-size: 14px; }
   .button { width: 100%; }

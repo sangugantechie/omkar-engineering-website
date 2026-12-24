@@ -23,7 +23,6 @@ if (year) year.textContent = new Date().getFullYear();
 const enquiryForm = document.querySelector('#enquiry-form');
 const phoneInput = document.querySelector('#customer-phone');
 
-
 if (enquiryForm && phoneInput) {
     const formStatus = document.querySelector('#form-status');
 
@@ -54,15 +53,33 @@ if (enquiryForm && phoneInput) {
 
             formStatus.textContent = 'Submitting your enquiry...';
 
-            const response = await fetch(enquiryForm.action, {
-                method: 'POST',
-                body: new FormData(enquiryForm)
-            });
+            // Map HTML form fields to backend DTO properties
+            const enquiryData = {
+                name: enquiryForm.elements['name'].value.trim(),
+                phone: phonePlugin.getNumber(),
+                email: enquiryForm.elements['email'].value.trim(),
+                serviceRequired: enquiryForm.elements['service'].value,
+                projectDetails: enquiryForm.elements['message'].value.trim()
+            };
+
+            const response = await fetch(
+                'http://localhost:5157/api/enquiries',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(enquiryData)
+                }
+            );
 
             const result = await response.json();
 
-            if (!response.ok || !result.success) {
-                throw new Error('Form submission failed.');
+            if (!response.ok) {
+                throw new Error(
+                    result.detail || result.message ||
+                    'Enquiry submission failed.'
+                );
             }
 
             enquiryForm.reset();
@@ -84,11 +101,6 @@ if (enquiryForm && phoneInput) {
     });
 
     enquiryForm.addEventListener('input', () => {
-    formStatus.textContent = '';
-     });
-     
-    // Clear the status message when the user starts a new enquiry
-    enquiryForm.addEventListener('input', () => {
         formStatus.textContent = '';
     });
 
@@ -96,6 +108,7 @@ if (enquiryForm && phoneInput) {
         formStatus.textContent = '';
     });
 }
+
 
 
 

@@ -87,6 +87,9 @@ app.MapAdminEndpoints();
 // Job application endpoints
 app.MapJobApplicationEndpoints();
 
+// Customer enquiry endpoints
+app.MapEnquiryEndpoints();
+
 
 // Database connection check
 app.MapGet("/api/database-check", async (AppDbContext db) =>

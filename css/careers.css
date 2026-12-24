@@ -33,7 +33,7 @@
 }
 
 .careers-page .eyebrow.light {
-    color: #a9d8ff;
+     color: var(--career-orange);
 }
 
 .careers-page h1,
@@ -56,56 +56,121 @@
 
 /* ---------- CAREERS HERO ---------- */
 
-.careers-hero {
+.careers-hero { 
     position: relative;
     min-height: 620px;
     display: flex;
     align-items: center;
-    background:
-        radial-gradient(
-            circle at 80% 45%,
-            rgba(22, 132, 216, 0.25),
-            transparent 35%
-        ),
-        linear-gradient(
-            115deg,
-            #06172d 0%,
-            #0b294b 55%,
-            #123d68 100%
-        );
+
+    background-color: #ffffff;
+
+   
+background-image:
+    linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(255, 255, 255, 0.94) 32%,
+        rgba(255, 255, 255, 0.78) 48%,
+        rgba(255, 255, 255, 0.15) 72%,
+        transparent 100%
+    ),
+    url("../images/omkar-careers-architectural-blueprint.png");
+
+
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 100% auto;
+
     overflow: hidden;
 }
+
+/* Subtle background grid */
 
 .careers-hero::before {
     content: "";
     position: absolute;
     inset: 0;
+
     background-image:
         linear-gradient(
-            90deg,
-            transparent 49%,
-            rgba(255,255,255,0.035) 50%,
-            transparent 51%
+            rgba(10, 40, 70, 0.025) 1px,
+            transparent 1px
         ),
         linear-gradient(
-            transparent 49%,
-            rgba(255,255,255,0.035) 50%,
-            transparent 51%
+            90deg,
+            rgba(10, 40, 70, 0.025) 1px,
+            transparent 1px
         );
-    background-size: 65px 65px;
-    opacity: 0.45;
+
+    background-size: 40px 40px;
+    opacity: 0.5;
     pointer-events: none;
 }
+
+/* Remove dark overlay */
 
 .careers-hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        90deg,
-        rgba(4, 18, 36, 0.65),
-        transparent 85%
-    );
+    background: transparent;
+    pointer-events: none;
 }
+
+/* Hero content */
+
+.careers-hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 90px;
+    padding-bottom: 90px;
+    max-width: 1200px;
+}
+
+/* Hero heading */
+
+.careers-hero h1 {
+    max-width: 780px;
+    color: var(--career-navy);
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+    margin-bottom: 25px;
+}
+
+.careers-hero h1 span {
+    display: block;
+    color: var(--career-orange);
+}
+
+/* Hero description */
+
+.careers-hero-copy {
+    max-width: 610px;
+    color: #536174;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+/* Hero bottom note */
+
+.careers-hero-note {
+    position: absolute;
+    z-index: 2;
+    right: 7%;
+    bottom: 55px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--career-navy);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
 
 .careers-hero-content {
     position: relative;
@@ -127,7 +192,7 @@
 
 .careers-hero h1 span {
     display: block;
-    color: #69baff;
+    color: var(--career-orange);
 }
 
 .careers-hero-copy {
@@ -432,7 +497,8 @@
     font-size: 14px;
 }
 
-/* Empty state */
+
+/* ---------- EMPTY & ERROR STATES ---------- */
 
 .jobs-empty,
 .jobs-error {
@@ -442,7 +508,9 @@
     text-align: center;
     background: var(--career-white);
     border: 1px solid var(--career-border);
-    border-radius: 6px;
+    border-top: 3px solid var(--career-orange);
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(7, 27, 53, 0.05);
 }
 
 .jobs-empty-icon {
@@ -451,15 +519,17 @@
     display: grid;
     place-items: center;
     margin: 0 auto 20px;
-    background: #e8f3ff;
-    color: var(--career-accent);
+    background: #fff3e8;
+    color: var(--career-orange);
     border-radius: 50%;
     font-size: 24px;
 }
 
-.jobs-empty h3 {
+.jobs-empty h3,
+.jobs-error h3 {
     color: var(--career-navy);
     font-size: 21px;
+    font-weight: 800;
     margin-bottom: 10px;
 }
 
@@ -467,22 +537,45 @@
 .jobs-error p {
     color: var(--career-muted);
     font-size: 14px;
+    line-height: 1.7;
+}
+
+.jobs-error {
+    border-top-color: #dc3545;
 }
 
 .jobs-error > i {
-    color: #d97706;
-    font-size: 30px;
-    margin-bottom: 15px;
+    color: #dc3545;
+    font-size: 32px;
+    margin-bottom: 18px;
 }
 
-.jobs-error .button {
-    padding: 12px 20px;
-    color: var(--career-white);
-    background: var(--career-navy);
-    border: 0;
-    border-radius: 3px;
-    cursor: pointer;
+.jobs-loading {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--career-muted);
+    font-size: 14px;
 }
+
+.jobs-loading i {
+    color: var(--career-orange);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 576px) {
+    .jobs-empty,
+    .jobs-error {
+        margin: 25px 15px 0;
+        padding: 35px 18px;
+    }
+
+    .jobs-empty h3,
+    .jobs-error h3 {
+        font-size: 19px;
+    }
+}
+
 
 /* ---------- WORKPLACE / VALUES ---------- */
 
@@ -835,3 +928,80 @@
 #new-application[hidden] {
     display: none !important;
 }
+
+
+@media (max-width: 768px) {
+
+    .careers-hero {
+        min-height: 650px;
+        background-size: auto 55%;
+        background-position: center bottom;
+    }
+
+    .careers-hero-content {
+        padding-top: 65px;
+        padding-bottom: 240px;
+    }
+
+    .careers-hero h1 {
+        font-size: clamp(34px, 9vw, 46px);
+    }
+
+    .careers-hero-copy {
+        font-size: 14px;
+    }
+
+    .careers-hero-note {
+        right: 20px;
+        bottom: 20px;
+        font-size: 9px;
+    }
+}
+
+
+/* ---------- CAREERS HERO TEXT VISIBILITY FIX ---------- */
+
+.careers-hero-content {
+    position: relative;
+    z-index: 5;
+}
+
+/* Main heading */
+.careers-hero h1 {
+    color: #06172d !important;
+    opacity: 1 !important;
+    text-shadow: none;
+}
+
+/* Orange heading highlight */
+.careers-hero h1 span {
+    color: #f28b25 !important;
+}
+
+/* Description */
+.careers-hero .careers-hero-copy {
+    color: #34465a !important;
+    opacity: 1 !important;
+    font-weight: 500;
+}
+
+/* Small eyebrow text */
+.careers-hero .eyebrow {
+    color: #0878bd !important;
+    opacity: 1 !important;
+}
+
+/* Bottom caption */
+.careers-hero-note {
+    color: #06172d !important;
+    opacity: 1 !important;
+    z-index: 5;
+}
+
+/* Keep overlay from hiding content */
+.careers-hero-overlay {
+    background: transparent !important;
+    opacity: 1;
+    z-index: 1;
+}
+
